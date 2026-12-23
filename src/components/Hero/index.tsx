@@ -1,115 +1,56 @@
 "use client";
-import { ArrowDown, Download, Github, Linkedin } from "lucide-react";
+import type { MouseEvent } from "react";
+import ButtonLink from "@/components/ButtonLink";
+import Navbar from "@/components/Navbar";
+import { links } from "@/lib/links";
+import HeroScreens from "./HeroScreens";
 
-const Hero = () => {
-    const scrollToWork = () => {
-        const element = document.getElementById("work");
-        if (element) {
-            element.scrollIntoView({ behavior: "smooth" });
-        }
-    };
+/** Hands the pointer position (-0.5 to 0.5) to CSS, which drifts the screens. */
+const trackPointer = (e: MouseEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const box = el.getBoundingClientRect();
+    const x = (e.clientX - box.left) / box.width - 0.5;
+    const y = (e.clientY - box.top) / box.height - 0.5;
+    el.style.setProperty("--pointer-x", x.toFixed(3));
+    el.style.setProperty("--pointer-y", y.toFixed(3));
+};
 
-    return (
-        <div
-            id="hero"
-            className="min-h-screen flex items-center justify-center py-20 px-4"
-        >
-            <div className="text-center max-w-4xl mx-auto">
-                {/* Animated greeting */}
-                <div className="animate-fade-in-up opacity-1 animation-delay-200">
-                    <p className="text-blue-400 font-mono text-lg mb-4">
-                        Hi there, I am
-                    </p>
+const Hero = () => (
+    <div className="hero-sky" onMouseMove={trackPointer}>
+        <Navbar />
+        <section className="relative px-[clamp(20px,4.5vw,64px)] pb-[clamp(48px,5.6vw,84px)] pt-[clamp(52px,5.6vw,84px)]">
+            <div className="mx-auto flex max-w-[1312px] flex-col items-center text-center">
+                <p className="intro mb-[18px] font-mono text-lg leading-[normal] text-azure">
+                    Hi there, I am
+                </p>
+                <h1 className="font-display text-[clamp(39px,7vw,98px)] font-bold leading-[1.04] tracking-[-0.04em]">
+                    <span className="word">
+                        <span>Tanvir</span>
+                    </span>{" "}
+                    <span className="word">
+                        <span>Hossain</span>
+                    </span>{" "}
+                    <span className="word text-[#86BFFF]">
+                        <span>Dihan</span>
+                    </span>
+                </h1>
+                <p className="intro mt-[22px] max-w-[760px] text-balance text-[clamp(20px,1.9vw,26px)] font-medium leading-[1.45] [--delay:.5s]">
+                    Software engineer building full-stack web and mobile apps,
+                    and learning cyber security.
+                </p>
+                <div className="intro mt-8 flex flex-wrap justify-center gap-3 [--delay:.62s]">
+                    <ButtonLink href="#work" primary>
+                        View my work
+                    </ButtonLink>
+                    <ButtonLink href={links.cv}>Download CV</ButtonLink>
+                    <ButtonLink href={links.github}>GitHub</ButtonLink>
                 </div>
-
-                {/* Main heading */}
-                <div className="animate-fade-in-up opacity-1 animation-delay-400">
-                    <h1 className="text-4xl md:text-7xl font-bold text-white mb-6 font-sans">
-                        Tanvir Hossain{" "}
-                        <span className="text-gradient">Dihan</span>
-                    </h1>
-                </div>
-
-                {/* Subtitle */}
-                <div className="animate-fade-in-up opacity-1 animation-delay-600">
-                    <p className="text-xl md:text-2xl text-gray-300 mb-8 font-mono uppercase tracking-wider">
-                        Software Engineer, Full Stack Web & App Developer
-                    </p>
-                </div>
-
-                {/* Description */}
-                <div className="animate-fade-in-up opacity-1 animation-delay-800">
-                    <p className="text-lg text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
-                        I bring together thoughtful design and scalable
-                        engineering to build experiences that matter. Focused on
-                        creating value through code.
-                    </p>
-                </div>
-
-                {/* Social Links */}
-                <div className="animate-fade-in-up opacity-1 animation-delay-900 flex justify-center gap-4 mb-8">
-                    <a
-                        href="https://github.com/thdihan"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="glass hover:bg-white/10 p-3 rounded-full transition-all duration-300"
-                    >
-                        <Github className="w-5 h-5 text-gray-400 hover:text-white" />
-                    </a>
-                    <a
-                        href="https://linkedin.com/in/thdihan"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="glass hover:bg-white/10 p-3 rounded-full transition-all duration-300"
-                    >
-                        <Linkedin className="w-5 h-5 text-gray-400 hover:text-white" />
-                    </a>
-                    {/* <a
-                        href="https://twitter.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="glass hover:bg-white/10 p-3 rounded-full transition-all duration-300"
-                    >
-                        <Twitter className="w-5 h-5 text-gray-400 hover:text-white" />
-                    </a> */}
-                </div>
-
-                {/* CTA Buttons with more rounded corners */}
-                <div className="animate-fade-in-up opacity-1 animation-delay-1000 flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-                    <button
-                        onClick={scrollToWork}
-                        className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl flex items-center gap-2 font-medium transition-all duration-300 "
-                    >
-                        View My Work
-                        <ArrowDown className="w-4 h-4" />
-                    </button>
-
-                    <button
-                        onClick={() =>
-                            window.open(
-                                "https://drive.google.com/file/d/17UTM_5xRDpQb0R5WmTvsBFN14PYToABW/view?usp=drive_link",
-                                "_blank"
-                            )
-                        }
-                        className="glass hover:bg-white/10 text-white px-8 py-3 rounded-xl flex items-center gap-2 font-medium transition-all duration-300"
-                    >
-                        <Download className="w-4 h-4" />
-                        Download CV
-                    </button>
-
-                    {/* <button className="border border-blue-600 hover:bg-blue-600 text-blue-400 hover:text-white px-8 py-3 rounded-xl flex items-center gap-2 font-medium transition-all duration-300">
-                        <Mail className="w-4 h-4" />
-                        Get In Touch
-                    </button> */}
-                </div>
-
-                {/* Floating animation indicator */}
-                <div className="animate-float">
-                    <ArrowDown className="w-6 h-6 text-blue-400 mx-auto opacity-60" />
+                <div className="mt-[clamp(40px,4.4vw,64px)] w-full">
+                    <HeroScreens />
                 </div>
             </div>
-        </div>
-    );
-};
+        </section>
+    </div>
+);
 
 export default Hero;

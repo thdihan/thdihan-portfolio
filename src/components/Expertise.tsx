@@ -1,89 +1,75 @@
-"use client";
+import { cn } from "@/lib/utils";
+import Section, { SectionTitle } from "./Section";
 
-import { Monitor, Code, Smartphone } from "lucide-react";
+const areas = [
+    {
+        title: "Frontend",
+        subtitle: "React, Next.js",
+        description:
+            "Passionate about UI and UX. Over 5 years with HTML, CSS, JavaScript, React and Next.js.",
+        color: "text-azure",
+        wide: true,
+    },
+    {
+        title: "Mobile",
+        subtitle: "Flutter for Android and iOS",
+        description: "One codebase, two platforms, with Flutter.",
+        color: "text-mango",
+        wide: false,
+    },
+    {
+        title: "Software",
+        subtitle: "Functional and object-oriented",
+        description: "Dart, Python, Java, JavaScript and TypeScript.",
+        color: "text-blush",
+        wide: false,
+    },
+    {
+        title: "Backend",
+        subtitle: "Node.js, Express, Prisma",
+        description:
+            "APIs and databases with PostgreSQL, MySQL, MongoDB and Firebase, shipped with Docker on Linux.",
+        color: "text-mint",
+        wide: true,
+    },
+];
 
-const Expertise = () => {
-    const expertiseAreas = [
-        {
-            icon: <Monitor className="w-8 h-8" />,
-            title: "Software",
-            subtitle: "Development",
-            description:
-                "Experienced in both functional and OOP: Dart, Python, Java, JavaScript, TypeScript.",
-            color: "text-pink-400",
-        },
-        {
-            icon: <Code className="w-8 h-8" />,
-            title: "Frontend Dev",
-            subtitle: "React, NextJS",
-            description:
-                "Passionate about UI/UX. Over 5 years of development experience in HTML, CSS, JS, React and NextJS frameworks.",
-            color: "text-blue-400",
-        },
-        {
-            icon: <Smartphone className="w-8 h-8" />,
-            title: "Flutter Dev",
-            subtitle: "Android, iOS",
-            description:
-                "Skilled in developing hybrid mobile apps and cross-platform solutions using the Flutter framework.",
-            color: "text-orange-400",
-        },
-    ];
-
-    return (
-        <section id="expertise" className="py-20 px-4">
-            <div className="max-w-6xl mx-auto">
-                {/* Section Header */}
-                <div className="text-center mb-16">
-                    <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                        My <span className="text-blue-400">Expertise</span>
-                    </h2>
-                    <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-                        Areas where I have deep knowledge and extensive
-                        experience
+const Expertise = () => (
+    <Section id="expertise">
+        <SectionTitle>From database to pixels to phone</SectionTitle>
+        <div className="flex flex-wrap gap-6">
+            {areas.map((area) => (
+                <div
+                    key={area.title}
+                    className={cn(
+                        "panel lift reveal flex min-w-[min(100%,300px)] flex-col gap-[18px] p-[clamp(24px,2.6vw,38px)]",
+                        area.wide ? "tile-wide" : "tile-narrow"
+                    )}
+                >
+                    <div>
+                        <h3
+                            className={cn(
+                                "font-display text-[clamp(26px,2.4vw,34px)] font-bold leading-[1.15] tracking-[-0.03em]",
+                                area.color
+                            )}
+                        >
+                            {area.title}
+                        </h3>
+                        <p className="mt-1.5 text-[19px] font-semibold leading-[normal]">
+                            {area.subtitle}
+                        </p>
+                    </div>
+                    <p className="font-mono leading-[1.7] text-[#D2DCF0]">
+                        <span className="text-dim">&lt;p&gt;</span>
+                        <span className="block pl-[2ch]">
+                            {area.description}
+                        </span>
+                        <span className="text-dim">&lt;/p&gt;</span>
                     </p>
                 </div>
-
-                {/* Expertise Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {expertiseAreas.map((area, index) => (
-                        <div
-                            key={index}
-                            className="glass rounded-xl p-8 hover-glow transition-all duration-300 border border-gray-600/30"
-                        >
-                            {/* Icon */}
-                            <div className={`${area.color} mb-6`}>
-                                {area.icon}
-                            </div>
-
-                            {/* Title */}
-                            <h3 className="text-2xl font-bold text-white mb-2">
-                                <span className={area.color}>{area.title}</span>
-                            </h3>
-                            <h4 className="text-xl font-semibold text-white mb-4">
-                                {area.subtitle}
-                            </h4>
-
-                            {/* Code-style description */}
-                            <div className="font-mono text-sm text-gray-400 leading-relaxed">
-                                <span className="text-gray-500">
-                                    &lt;h3&gt;
-                                </span>
-                                <br />
-                                <span className="ml-4 text-gray-300">
-                                    {area.description}
-                                </span>
-                                <br />
-                                <span className="text-gray-500">
-                                    &lt;/h3&gt;
-                                </span>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-};
+            ))}
+        </div>
+    </Section>
+);
 
 export default Expertise;
