@@ -24,7 +24,8 @@ const projects: Project[] = [
         technologies: "Next.js, React Hook Form, Prisma, PostgreSQL",
         github: "https://github.com/thdihan/insight-forms",
         image: insightForm,
-        imageAlt: "An event registration form made with Insight Form, being filled in",
+        imageAlt:
+            "An event registration form made with Insight Form, being filled in",
     },
     {
         title: "Health Connect",
