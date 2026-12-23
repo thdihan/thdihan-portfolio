@@ -1,3 +1,4 @@
+import { Linkedin } from "lucide-react";
 import ButtonLink from "@/components/ButtonLink";
 import Section from "@/components/Section";
 import { links } from "@/lib/links";
@@ -11,6 +12,7 @@ const Footer = () => (
         >
             <div className="flex flex-wrap gap-3">
                 <ButtonLink href={links.linkedin} variant="linkedin">
+                    <Linkedin aria-hidden="true" className="size-5" />
                     LinkedIn
                 </ButtonLink>
                 <ButtonLink href={links.github}>GitHub</ButtonLink>

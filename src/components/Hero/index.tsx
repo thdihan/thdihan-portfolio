@@ -13,11 +13,10 @@ const Hero = () => {
             gsap.matchMedia().add(MOTION_OK, () => {
                 gsap.from("[data-hero-item]", {
                     opacity: 0,
-                    y: 32,
-                    duration: 0.9,
-                    delay: 0.3,
+                    y: 16,
+                    duration: 0.7,
                     ease: "power3.out",
-                    stagger: 0.18,
+                    stagger: 0.12,
                 });
             });
         },

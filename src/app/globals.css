@@ -80,25 +80,41 @@
         @apply px-[clamp(20px,4.5vw,64px)];
     }
 
-    /* Green that is brightest in the middle, over a faint grid. */
-    .signal-button {
+    /* Colour that is brightest in the middle, over faint vertical lines. */
+    .textured-button {
+        --line: rgb(45 181 138 / 0.12);
+        --glow: #1c6b53;
+        --base: #12362d;
+        --rim: rgb(45 181 138 / 0.5);
+        --rim-hover: #2db58a;
+
         color: #f2f4f8;
+        border-color: var(--rim);
         background:
             repeating-linear-gradient(
                 90deg,
-                rgb(45 181 138 / 0.12) 0 1px,
+                var(--line) 0 1px,
                 transparent 1px 12px
             ),
-            radial-gradient(ellipse at center, #1c6b53, #12362d 85%) #12362d;
+            radial-gradient(ellipse at center, var(--glow), var(--base) 85%)
+                var(--base);
         background-size:
             auto,
             200% 100%;
         background-position: center;
     }
 
-    .signal-button:hover {
-        border-color: #2db58a;
-        background-color: #1c6b53;
+    .textured-button-blue {
+        --line: rgb(120 185 255 / 0.2);
+        --glow: #0a66c2;
+        --base: #0a3a70;
+        --rim: rgb(74 155 240 / 0.6);
+        --rim-hover: #6bb2ff;
+    }
+
+    .textured-button:hover {
+        border-color: var(--rim-hover);
+        background-color: var(--glow);
         background-size:
             auto,
             340% 200%;

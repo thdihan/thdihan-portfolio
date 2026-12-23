@@ -2,9 +2,8 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-    primary: "signal-button border-signal/50 tracking-[.28em]",
-    linkedin:
-        "border-[#0A66C2] bg-[#0A66C2] text-white hover:border-[#004182] hover:bg-[#004182]",
+    primary: "textured-button tracking-[.28em]",
+    linkedin: "textured-button textured-button-blue tracking-[.28em]",
     outline: "border-line bg-ground text-soft hover:border-soft hover:text-ink",
 };
 
@@ -27,7 +26,7 @@ const ButtonLink = ({
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
             className={cn(
-                "inline-flex min-h-12 items-center rounded-sm border px-6 font-bold uppercase transition-colors duration-200",
+                "inline-flex min-h-12 items-center gap-3 rounded-sm border px-6 font-bold uppercase transition-colors duration-200",
                 variants[variant]
             )}
         >
