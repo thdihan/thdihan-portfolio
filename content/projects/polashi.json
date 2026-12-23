@@ -1,0 +1,14 @@
+{
+  "title": "Polashi",
+  "position": 5,
+  "kind": "Multiplayer mobile game",
+  "description": "A hidden-role card game about the Battle of Polashi, played together from separate phones.",
+  "technologies": "Flutter, Dart, Firebase",
+  "github": "https://github.com/thdihan/polashi_flutter_game",
+  "thumbnail": {
+    "image": "/uploads/polashi.webp",
+    "alt": "Thumbnail: Trust no one, with three Polashi playing cards",
+    "headline": "Trust no one",
+    "color": "red"
+  }
+}

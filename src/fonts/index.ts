@@ -1,16 +1,14 @@
-import { JetBrains_Mono, Poppins, Roboto_Mono } from "next/font/google";
+import { Anton, Space_Mono } from "next/font/google";
 
-export const poppins = Poppins({
-    weight: "600",
+export const spaceMono = Space_Mono({
+    weight: ["400", "700"],
     subsets: ["latin"],
+    variable: "--font-space-mono",
 });
 
-export const robotoMono = Roboto_Mono({
-    weight: "500",
+/* Only for drawn thumbnails, so it loads when one is on the page. */
+export const anton = Anton({
+    weight: "400",
     subsets: ["latin"],
-});
-
-export const jetbrainsMono = JetBrains_Mono({
-    weight: ["400", "500", "600"],
-    subsets: ["latin"],
+    preload: false,
 });

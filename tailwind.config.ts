@@ -19,7 +19,18 @@ const config: Config = {
             },
         },
         extend: {
+            fontFamily: {
+                sans: ["var(--font-space-mono)", "monospace"],
+                mono: ["var(--font-space-mono)", "monospace"],
+            },
             colors: {
+                ground: "#0B0C14",
+                panel: "#12141E",
+                line: "#2A2E3B",
+                ink: "#F2F4F8",
+                soft: "#A9AFBD",
+                signal: "#2DB58A",
+                alert: "#FF8A8A",
                 border: "hsl(var(--border))",
                 input: "hsl(var(--input))",
                 ring: "hsl(var(--ring))",

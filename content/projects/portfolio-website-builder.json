@@ -1,0 +1,13 @@
+{
+  "title": "Portfolio Website Builder",
+  "position": 6,
+  "kind": "Site builder",
+  "description": "Drag sections into place and choose a theme to put together a portfolio site.",
+  "technologies": "Next.js, TypeScript, Tailwind CSS",
+  "thumbnail": {
+    "image": "/uploads/website-builder.webp",
+    "alt": "Thumbnail: Drag, drop, done, with page blocks being arranged",
+    "headline": "Drag drop done",
+    "color": "blue"
+  }
+}

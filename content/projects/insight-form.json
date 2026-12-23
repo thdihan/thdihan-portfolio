@@ -1,0 +1,14 @@
+{
+  "title": "Insight Form",
+  "position": 1,
+  "kind": "Form builder",
+  "description": "Clients build their own forms from five field types, reorder them by dragging, then share a link and collect responses.",
+  "technologies": "Next.js, React Hook Form, Prisma, PostgreSQL",
+  "github": "https://github.com/thdihan/insight-forms",
+  "thumbnail": {
+    "image": "/uploads/insight-form.webp",
+    "alt": "Thumbnail: Build any form, with floating form fields and a cursor",
+    "headline": "Build any form",
+    "color": "violet"
+  }
+}

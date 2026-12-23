@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "role": "Director, Technical Affairs",
+      "place": "IUT Computer Society",
+      "period": "Aug 2024 to Sep 2025",
+      "description": "Led technical decisions and infrastructure planning for the society’s events and platforms. Helped organise the 11th National ICT Fest and taught MERN stack sessions to junior members."
+    },
+    {
+      "role": "Flutter Developer Intern",
+      "place": "Battery Low Interactive Ltd., Dhaka",
+      "period": "May to Jun 2024",
+      "description": "Developed Android applications in Flutter, including a multiplayer historical card game. Built responsive interfaces, state management and REST API integrations."
+    },
+    {
+      "role": "BSc in Computer Science and Engineering",
+      "place": "Islamic University of Technology",
+      "period": "2021 to 2025",
+      "description": "Thesis: a framework for multi-turn mental health dialogue expansion and LLM-based evaluation. Fine-tuned a LLaMA model to simulate patients and scored conversations with psychology-aligned metrics.",
+      "link": {
+        "label": "Read the thesis code",
+        "url": "https://github.com/thdihan/thesis-a-framework-for-multi-turn-mental-health-dialogue-expansion-and-llm-based-evaluation"
+      }
+    }
+  ]
+}

@@ -1,20 +1,30 @@
-// import Blogs from "@/components/Blogs";
+import Experience from "@/components/Experience";
 import Expertise from "@/components/Expertise";
-// import GitHubStats from "@/components/GithubStats";
+import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
-import Skills from "@/components/Skills";
+import Motion from "@/components/Motion";
+import Navbar from "@/components/Navbar";
+import Security from "@/components/Security";
 import Work from "@/components/Work";
+import { site } from "@/lib/content";
 
 export default function Home() {
     return (
-        <div>
-            <Hero />
-
-            <Expertise />
-            <Skills />
-            <Work />
-            {/* <GitHubStats />
-            <Blogs /> */}
-        </div>
+        <>
+            <Navbar />
+            <main>
+                <Hero
+                    name={site.name}
+                    intro={site.intro}
+                    github={site.links.github}
+                />
+                <Expertise />
+                <Experience />
+                <Work />
+                <Security />
+            </main>
+            <Footer />
+            <Motion />
+        </>
     );
 }

@@ -1,89 +1,74 @@
-"use client";
+import {
+    BrainCircuit,
+    Cloud,
+    Database,
+    type LucideIcon,
+    MonitorSmartphone,
+    Server,
+    ShieldCheck,
+    SquareCode,
+} from "lucide-react";
+import { type AreaIcon, expertise } from "@/lib/content";
+import Section from "./Section";
 
-import { Monitor, Code, Smartphone } from "lucide-react";
-
-const Expertise = () => {
-    const expertiseAreas = [
-        {
-            icon: <Monitor className="w-8 h-8" />,
-            title: "Software",
-            subtitle: "Development",
-            description:
-                "Experienced in both functional and OOP: Dart, Python, Java, JavaScript, TypeScript.",
-            color: "text-pink-400",
-        },
-        {
-            icon: <Code className="w-8 h-8" />,
-            title: "Frontend Dev",
-            subtitle: "React, NextJS",
-            description:
-                "Passionate about UI/UX. Over 5 years of development experience in HTML, CSS, JS, React and NextJS frameworks.",
-            color: "text-blue-400",
-        },
-        {
-            icon: <Smartphone className="w-8 h-8" />,
-            title: "Flutter Dev",
-            subtitle: "Android, iOS",
-            description:
-                "Skilled in developing hybrid mobile apps and cross-platform solutions using the Flutter framework.",
-            color: "text-orange-400",
-        },
-    ];
-
-    return (
-        <section id="expertise" className="py-20 px-4">
-            <div className="max-w-6xl mx-auto">
-                {/* Section Header */}
-                <div className="text-center mb-16">
-                    <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                        My <span className="text-blue-400">Expertise</span>
-                    </h2>
-                    <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-                        Areas where I have deep knowledge and extensive
-                        experience
-                    </p>
-                </div>
-
-                {/* Expertise Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {expertiseAreas.map((area, index) => (
-                        <div
-                            key={index}
-                            className="glass rounded-xl p-8 hover-glow transition-all duration-300 border border-gray-600/30"
-                        >
-                            {/* Icon */}
-                            <div className={`${area.color} mb-6`}>
-                                {area.icon}
-                            </div>
-
-                            {/* Title */}
-                            <h3 className="text-2xl font-bold text-white mb-2">
-                                <span className={area.color}>{area.title}</span>
-                            </h3>
-                            <h4 className="text-xl font-semibold text-white mb-4">
-                                {area.subtitle}
-                            </h4>
-
-                            {/* Code-style description */}
-                            <div className="font-mono text-sm text-gray-400 leading-relaxed">
-                                <span className="text-gray-500">
-                                    &lt;h3&gt;
-                                </span>
-                                <br />
-                                <span className="ml-4 text-gray-300">
-                                    {area.description}
-                                </span>
-                                <br />
-                                <span className="text-gray-500">
-                                    &lt;/h3&gt;
-                                </span>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+const icons: Record<AreaIcon, LucideIcon> = {
+    web: SquareCode,
+    mobile: MonitorSmartphone,
+    security: ShieldCheck,
+    server: Server,
+    cloud: Cloud,
+    data: Database,
+    ai: BrainCircuit,
 };
+
+const Expertise = () => (
+    <Section id="expertise" title="Expertise">
+        <div className="grid gap-3 md:grid-cols-3">
+            {expertise.areas.map(({ icon, title, tools, description }) => {
+                const Icon = icons[icon];
+                return (
+                    <div
+                        key={title}
+                        data-reveal
+                        className="rounded-sm border border-line bg-panel p-6"
+                    >
+                        <Icon
+                            aria-hidden="true"
+                            className="size-8 text-signal"
+                            strokeWidth={1.25}
+                        />
+                        <h3 className="mt-6 text-xl font-bold leading-[1.3] tracking-[-0.02em]">
+                            {title}
+                        </h3>
+                        <p className="mt-1 text-sm leading-normal text-signal">
+                            {tools}
+                        </p>
+                        <p className="mt-4 text-pretty leading-[1.65] text-soft">
+                            {description}
+                        </p>
+                    </div>
+                );
+            })}
+        </div>
+        <dl
+            data-reveal
+            className="mt-3 rounded-sm border border-line bg-panel px-6"
+        >
+            {expertise.skills.map((skill) => (
+                <div
+                    key={skill.title}
+                    className="grid gap-x-8 gap-y-1 border-b border-line py-4 last:border-b-0 md:grid-cols-[180px_1fr]"
+                >
+                    <dt className="leading-[1.65] text-signal">
+                        {skill.title}
+                    </dt>
+                    <dd className="text-pretty leading-[1.65]">
+                        {skill.items}
+                    </dd>
+                </div>
+            ))}
+        </dl>
+    </Section>
+);
 
 export default Expertise;

@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# thdihan-portfolio
 
-## Getting Started
+Portfolio of Tanvir Hossain Dihan, built with Next.js, Tailwind CSS, GSAP and three.js.
 
-First, run the development server:
+## Update the content
+
+All text, projects and links live in `content/`. Edit them with forms at [app.pagescms.org](https://app.pagescms.org), or edit the files directly.
+
+**First time only**
+
+1. Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub.
+2. Install the Pages CMS app on GitHub. Choose **Only select repositories** and pick this one.
+3. Open the project and check the branch menu. `main` is the live site.
+
+**Common changes**
+
+| To do this | Open |
+| --- | --- |
+| Add, edit or remove a project | Projects |
+| Change a job or degree | Experience and education |
+| Change skills | Expertise and skills |
+| Change your name, intro, contact text, links or CV | Name, contact and links |
+
+- **Thumbnails:** upload a 1280 x 720 picture, or leave it empty and set a headline and colour.
+- **Order of projects:** set the position number. 1 comes first.
+- **CV:** upload a PDF or change the CV link. The PDF is used if both are set. Anyone can open it.
+
+Saving on `main` commits the change and starts a deploy. It appears once the deploy finishes.
+
+**If a change does not appear**
+
+Open the **Actions** tab on GitHub. A red run means the build stopped and the old version is still live. The log names the file and field to fix, for example `content/projects/polashi.json: "github" must be a full link that starts with https://`.
+
+## Work on the code
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/lib/content.ts` reads and checks the content files.
+- `.pages.yml` defines the forms. Change both when you add a field.

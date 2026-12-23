@@ -23,9 +23,7 @@
         --border: 217.2 32.6% 17.5%;
         --input: 217.2 32.6% 17.5%;
         --ring: 212.7 26.8% 83.9%;
-        --dark-blue: #0f172a;
-        --purple: #9b37ff;
-        --orange: #fb923c;
+        --radius: 0.375rem;
         --pink: #f472b6;
         --blue-glow: #3b82f6;
     }
@@ -35,91 +33,20 @@
     }
 
     body {
-        @apply bg-background text-foreground;
-        background: var(--dark-blue);
-        cursor: auto;
+        @apply bg-ground text-ink;
     }
 
-    html {
-        scroll-behavior: smooth;
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+        outline: 3px solid #2db58a;
+        outline-offset: 3px;
     }
 
-    /* Make all buttons more rounded */
-    button {
-        @apply rounded-xl;
+    ::selection {
+        background: #2db58a;
+        color: #0b1224;
     }
-}
-
-/* Animation keyframes */
-@keyframes fadeInUp {
-    0% {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeInDown {
-    0% {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes float {
-    0%,
-    100% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-20px);
-    }
-}
-
-@keyframes glow {
-    0%,
-    100% {
-        box-shadow: 0 0 10px var(--blue-glow), 0 0 20px var(--blue-glow);
-    }
-    50% {
-        box-shadow: 0 0 15px var(--blue-glow), 0 0 30px var(--blue-glow),
-            0 0 40px var(--blue-glow);
-    }
-}
-
-.animate-fade-in-up {
-    animation: fadeInUp 0.8s ease-out;
-}
-
-.animate-fade-in-down {
-    animation: fadeInDown 0.5s ease-out;
-}
-
-.animate-float {
-    animation: float 6s ease-in-out infinite;
-}
-
-.animate-glow {
-    animation: glow 2s ease-in-out infinite;
-}
-
-.sticky {
-    position: fixed;
-    top: 0;
-    width: 100vw;
-    width: 100vw;
-    animation-duration: 0.5s;
-    animation-name: fadeInDown;
-    animation-timing-function: ease-out;
-    z-index: 1000;
-    padding: 1rem 1rem;
 }
 
 /* Glass morphism effect */
@@ -131,7 +58,9 @@
 
 /* Hover effects with reduced shadows */
 .hover-glow:hover {
-    box-shadow: 0 0 10px var(--blue-glow), 0 0 20px var(--blue-glow);
+    box-shadow:
+        0 0 10px var(--blue-glow),
+        0 0 20px var(--blue-glow);
     transform: translateY(-2px);
     transition: all 0.3s ease;
 }
@@ -142,4 +71,105 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+}
+
+/* ---------- Portfolio design ---------- */
+
+@layer components {
+    .gutter {
+        @apply px-[clamp(20px,4.5vw,64px)];
+    }
+
+    /* A project thumbnail made from its headline and colour. */
+    .drawn-thumbnail {
+        container-type: inline-size;
+        display: flex;
+        align-items: center;
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        overflow: hidden;
+        padding-left: 5%;
+        background:
+            radial-gradient(circle at 78% 30%, var(--from), transparent 60%),
+            var(--to);
+    }
+
+    /* Colour that is brightest in the middle, over faint vertical lines. */
+    .textured-button {
+        --line: rgb(45 181 138 / 0.12);
+        --glow: #1c6b53;
+        --base: #12362d;
+        --rim: rgb(45 181 138 / 0.5);
+        --rim-hover: #2db58a;
+
+        color: #f2f4f8;
+        border-color: var(--rim);
+        background:
+            repeating-linear-gradient(
+                90deg,
+                var(--line) 0 1px,
+                transparent 1px 12px
+            ),
+            radial-gradient(ellipse at center, var(--glow), var(--base) 85%)
+                var(--base);
+        background-size:
+            auto,
+            200% 100%;
+        background-position: center;
+    }
+
+    .textured-button-blue {
+        --line: rgb(120 185 255 / 0.2);
+        --glow: #0a66c2;
+        --base: #0a3a70;
+        --rim: rgb(74 155 240 / 0.6);
+        --rim-hover: #6bb2ff;
+    }
+
+    .textured-button:hover {
+        border-color: var(--rim-hover);
+        background-color: var(--glow);
+        background-size:
+            auto,
+            340% 200%;
+    }
+}
+
+/* ---------- Motion that needs no JavaScript ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .project .thumbnail {
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project:hover .thumbnail {
+        transform: scale(1.05);
+    }
+
+    .code-lines > div {
+        animation: line-in 0.35s ease-out backwards;
+    }
+
+    .code-lines > div:nth-child(n + 3) {
+        animation-delay: 0.05s;
+    }
+
+    .code-lines > div:nth-child(n + 5) {
+        animation-delay: 0.1s;
+    }
+
+    .result {
+        animation: line-in 0.35s ease-out;
+    }
+}
+
+@keyframes line-in {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
 }
