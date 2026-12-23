@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { hindSiliguri, jetbrainsMono, sora } from "@/fonts";
+import { jetbrainsMono, sora } from "@/fonts";
 
 const geistSans = localFont({
     src: "./fonts/GeistVF.woff",
@@ -13,7 +13,7 @@ const geistSans = localFont({
 export const metadata: Metadata = {
     title: "Tanvir Hossain Dihan, software engineer",
     description:
-        "Software engineer building full-stack web and mobile apps, and learning cyber security.",
+        "Software engineer building full-stack web and mobile products, with a growing focus on security.",
 };
 
 export default function RootLayout({
@@ -24,7 +24,7 @@ export default function RootLayout({
     return (
         <html
             lang="en"
-            className={`${geistSans.variable} ${sora.variable} ${jetbrainsMono.variable} ${hindSiliguri.variable}`}
+            className={`${geistSans.variable} ${sora.variable} ${jetbrainsMono.variable}`}
         >
             <body className="overflow-x-clip bg-ground font-sans text-ink">
                 {children}

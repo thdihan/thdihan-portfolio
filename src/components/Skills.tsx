@@ -1,4 +1,4 @@
-import Section, { SectionTitle } from "./Section";
+import Section from "./Section";
 
 const categories = [
     {
@@ -35,42 +35,25 @@ const categories = [
     },
     {
         title: "Tools",
-        skills: [
-            "Git and GitHub",
-            "Docker",
-            "Prisma",
-            "Mongoose",
-            "Redux",
-            "Linux (Ubuntu, Fedora, AlmaLinux)",
-        ],
+        skills: ["Git", "Docker", "Prisma", "Mongoose", "Redux", "Linux"],
     },
 ];
 
 const Skills = () => (
-    <Section id="skills">
-        <SectionTitle>For some people, learning is a passion</SectionTitle>
-        <div className="border-b border-edge/[.18]">
+    <Section id="skills" title="Skills">
+        <dl className="border-b border-edge/[.16]">
             {categories.map((category) => (
                 <div
                     key={category.title}
-                    className="reveal flex flex-wrap gap-x-10 gap-y-3.5 border-t border-edge/[.18] py-[26px]"
+                    className="reveal grid gap-x-8 gap-y-1 border-t border-edge/[.16] py-5 md:grid-cols-[200px_1fr]"
                 >
-                    <h3 className="flex-[1_1_240px] font-display text-[22px] font-bold leading-[1.4] tracking-[-0.02em]">
-                        {category.title}
-                    </h3>
-                    <ul className="flex flex-[3_1_300px] flex-wrap gap-2.5">
-                        {category.skills.map((skill) => (
-                            <li
-                                key={skill}
-                                className="rounded-[11px] bg-blue-500/[.16] px-[15px] py-2 text-[17px] font-medium leading-[normal] text-[#B9D4FF]"
-                            >
-                                {skill}
-                            </li>
-                        ))}
-                    </ul>
+                    <dt className="leading-[1.7] text-dim">{category.title}</dt>
+                    <dd className="text-lg leading-[1.6]">
+                        {category.skills.join(", ")}
+                    </dd>
                 </div>
             ))}
-        </div>
+        </dl>
     </Section>
 );
 

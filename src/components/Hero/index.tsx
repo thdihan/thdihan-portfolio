@@ -1,52 +1,61 @@
-"use client";
-import type { MouseEvent } from "react";
+import Image from "next/image";
+import healthConnect from "@/assets/projects/health-connect.webp";
+import insightForm from "@/assets/projects/insight-form.webp";
+import kothaBritto from "@/assets/projects/kotha-britto.webp";
 import ButtonLink from "@/components/ButtonLink";
 import Navbar from "@/components/Navbar";
 import { links } from "@/lib/links";
-import HeroScreens from "./HeroScreens";
-
-/** Hands the pointer position (-0.5 to 0.5) to CSS, which drifts the screens. */
-const trackPointer = (e: MouseEvent<HTMLDivElement>) => {
-    const el = e.currentTarget;
-    const box = el.getBoundingClientRect();
-    const x = (e.clientX - box.left) / box.width - 0.5;
-    const y = (e.clientY - box.top) / box.height - 0.5;
-    el.style.setProperty("--pointer-x", x.toFixed(3));
-    el.style.setProperty("--pointer-y", y.toFixed(3));
-};
 
 const Hero = () => (
-    <div className="hero-sky" onMouseMove={trackPointer}>
+    <div id="top" className="hero-sky">
         <Navbar />
-        <section className="relative px-[clamp(20px,4.5vw,64px)] pb-[clamp(48px,5.6vw,84px)] pt-[clamp(52px,5.6vw,84px)]">
-            <div className="mx-auto flex max-w-[1312px] flex-col items-center text-center">
-                <p className="intro mb-[18px] font-mono text-lg leading-[normal] text-azure">
-                    Hi there, I am
-                </p>
-                <h1 className="font-display text-[clamp(39px,7vw,98px)] font-bold leading-[1.04] tracking-[-0.04em]">
+        <section className="gutter relative pt-[clamp(56px,7vw,104px)]">
+            <div className="mx-auto max-w-[1120px] text-center">
+                <h1 className="font-display text-[clamp(38px,6vw,76px)] font-semibold leading-[1.06] tracking-[-0.035em]">
                     <span className="word">
                         <span>Tanvir</span>
                     </span>{" "}
                     <span className="word">
                         <span>Hossain</span>
                     </span>{" "}
-                    <span className="word text-[#86BFFF]">
+                    <span className="word">
                         <span>Dihan</span>
                     </span>
                 </h1>
-                <p className="intro mt-[22px] max-w-[760px] text-balance text-[clamp(20px,1.9vw,26px)] font-medium leading-[1.45] [--delay:.5s]">
-                    Software engineer building full-stack web and mobile apps,
-                    and learning cyber security.
+                <p className="intro mx-auto mt-6 max-w-[42ch] text-balance text-[clamp(19px,1.7vw,23px)] leading-normal text-[#CFDAF0] [--delay:.4s]">
+                    Software engineer building full&#8209;stack web and mobile
+                    products, with a growing focus on security.
                 </p>
-                <div className="intro mt-8 flex flex-wrap justify-center gap-3 [--delay:.62s]">
+                <div className="intro mt-8 flex flex-wrap justify-center gap-3 [--delay:.5s]">
                     <ButtonLink href="#work" primary>
-                        View my work
+                        View work
                     </ButtonLink>
                     <ButtonLink href={links.cv}>Download CV</ButtonLink>
                     <ButtonLink href={links.github}>GitHub</ButtonLink>
                 </div>
-                <div className="mt-[clamp(40px,4.4vw,64px)] w-full">
-                    <HeroScreens />
+
+                <div className="relative mt-[clamp(44px,5.5vw,76px)]">
+                    <Image
+                        src={kothaBritto}
+                        alt=""
+                        loading="eager"
+                        sizes="560px"
+                        className="screen screen-left absolute bottom-0 left-0 w-[48%] max-md:hidden"
+                    />
+                    <Image
+                        src={healthConnect}
+                        alt=""
+                        loading="eager"
+                        sizes="560px"
+                        className="screen screen-right absolute bottom-0 right-0 w-[48%] max-md:hidden"
+                    />
+                    <Image
+                        src={insightForm}
+                        alt="Insight Form, a form builder I built, with an event registration form being edited"
+                        priority
+                        sizes="(max-width: 768px) 100vw, 760px"
+                        className="screen screen-main relative mx-auto w-full md:w-[68%]"
+                    />
                 </div>
             </div>
         </section>

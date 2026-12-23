@@ -1,4 +1,4 @@
-import Expertise from "@/components/Expertise";
+import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Security from "@/components/Security";
@@ -10,8 +10,8 @@ export default function Home() {
         <>
             <main>
                 <Hero />
-                <Expertise />
                 <Work />
+                <Experience />
                 <Security />
                 <Skills />
             </main>

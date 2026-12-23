@@ -1,7 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import Section, { SectionTitle } from "./Section";
+import Section from "./Section";
 
 const accounts = ["ana", "ben", "admin"];
 const attack = "' OR 1=1 --";
@@ -15,38 +15,38 @@ const runLogin = (input: string, unsafe: boolean) => {
 
     if (!name)
         return {
-            color: "bg-[#C6D2E8]",
-            title: "Waiting for a name",
-            text: "Type something, or pick one of the two buttons.",
+            color: "border-edge/25 bg-edge/[.06]",
+            title: "Enter a username",
+            text: "Type a name, or use one of the examples.",
         };
     if (unsafe && alwaysTrue.test(name))
         return {
-            color: "bg-blush",
-            title: "You’re in. As everyone.",
-            text: "The quote ended the text early, so 1=1 ran as code. All 3 accounts came back, admin included.",
+            color: "border-blush/40 bg-blush/10 [&_strong]:text-blush",
+            title: "All 3 accounts returned",
+            text: "The quote closed the string early, so 1=1 ran as part of the query. The admin account is exposed.",
         };
     if (unsafe && name.includes("'"))
         return {
-            color: "bg-blush",
+            color: "border-blush/40 bg-blush/10 [&_strong]:text-blush",
             title: "The database threw an error",
-            text: "A stray quote broke the query. To an attacker, that is a sign the door is open.",
+            text: "An unescaped quote broke the query, which tells an attacker the input is not protected.",
         };
     if (accounts.includes(name.toLowerCase()))
         return {
-            color: "bg-azure",
+            color: "border-azure/40 bg-azure/10 [&_strong]:text-azure",
             title: "One account found",
-            text: `The query matched ${name}, and nobody else.`,
+            text: `The query matched ${name}, and no one else.`,
         };
     if (name.includes("'"))
         return {
-            color: "bg-azure",
-            title: "Attack stopped",
-            text: "The database looked for someone with that exact name. There isn’t one.",
+            color: "border-azure/40 bg-azure/10 [&_strong]:text-azure",
+            title: "Injection blocked",
+            text: "The input was treated as plain text. No account has that name.",
         };
     return {
-        color: "bg-[#C6D2E8]",
+        color: "border-edge/25 bg-edge/[.06]",
         title: "No account found",
-        text: `Nobody is called ${name}. Try ana, ben or admin.`,
+        text: `There is no account named ${name}. Try ana, ben or admin.`,
     };
 };
 
@@ -74,34 +74,26 @@ const Security = () => {
     const shown = name || "\u00a0";
 
     const examples = [
-        { label: "Normal name", value: "ana" },
+        { label: "Valid name", value: "ana" },
         { label: "SQL injection", value: attack },
     ];
     const modes = [
-        { label: "Unsafe", value: true, active: "bg-blush" },
-        { label: "Fixed", value: false, active: "bg-azure" },
+        { label: "Vulnerable", value: true, active: "bg-blush" },
+        { label: "Parameterized", value: false, active: "bg-azure" },
     ];
 
     return (
-        <Section id="security">
-            <div className="flex flex-wrap items-end justify-between gap-x-14 gap-y-5">
-                <div className="max-w-[760px] flex-[1_1_320px]">
-                    <SectionTitle>
-                        Now learning how software gets broken
-                    </SectionTitle>
-                </div>
-                <p className="flex-[0_1_420px] text-[19px] leading-[1.55] text-soft">
-                    I’m studying cyber security to write safer code. Try an
-                    attack yourself, then switch on the fix.
-                </p>
-            </div>
-
-            <div className="panel reveal flex flex-wrap overflow-hidden bg-[#101A35] shadow-[0_40px_80px_-32px_rgba(3,6,18,.9)]">
+        <Section
+            id="security"
+            title="Security"
+            intro="I’m studying application security to write safer code. This is SQL injection, a common way logins are broken, next to the one-line fix."
+        >
+            <div className="reveal flex flex-wrap overflow-hidden rounded-xl border border-edge/[.18] bg-[#0F1830]">
                 <div className="flex min-w-0 flex-[5_1_300px] flex-col justify-center gap-6 p-[clamp(22px,3vw,44px)]">
                     <div className="flex flex-col gap-2.5">
                         <label
                             htmlFor="username"
-                            className="text-[17px] font-semibold leading-[normal]"
+                            className="text-base font-semibold leading-normal"
                         >
                             Username
                         </label>
@@ -113,7 +105,7 @@ const Security = () => {
                             autoComplete="off"
                             autoCapitalize="none"
                             spellCheck={false}
-                            className="h-[58px] w-full rounded-[13px] border border-[#6279B4] bg-ground px-[18px] font-mono text-lg"
+                            className="h-[52px] w-full rounded-lg border border-[#6279B4] bg-ground px-[18px] font-mono text-lg"
                         />
                         <div className="flex flex-wrap gap-2">
                             {examples.map((example) => (
@@ -121,7 +113,7 @@ const Security = () => {
                                     key={example.label}
                                     type="button"
                                     onClick={() => setName(example.value)}
-                                    className="min-h-11 rounded-[11px] border border-edge/30 px-4 font-medium leading-none"
+                                    className="min-h-11 rounded-lg border border-edge/30 px-4 font-medium leading-none"
                                 >
                                     {example.label}
                                 </button>
@@ -129,13 +121,13 @@ const Security = () => {
                         </div>
                     </div>
                     <div className="flex flex-col items-start gap-2.5">
-                        <span className="text-[17px] font-semibold leading-[normal]">
-                            Code behind this login
+                        <span className="text-base font-semibold leading-normal">
+                            Query type
                         </span>
                         <div
                             role="group"
-                            aria-label="Code behind this login"
-                            className="inline-flex gap-1 rounded-[14px] border border-edge/20 bg-ground p-1"
+                            aria-label="Query type"
+                            className="inline-flex gap-1 rounded-lg border border-edge/20 bg-ground p-1"
                         >
                             {modes.map((mode) => (
                                 <button
@@ -144,7 +136,7 @@ const Security = () => {
                                     onClick={() => setUnsafe(mode.value)}
                                     aria-pressed={unsafe === mode.value}
                                     className={cn(
-                                        "min-h-11 rounded-[10px] px-5 font-semibold leading-none transition-colors duration-300",
+                                        "min-h-11 rounded-md px-5 font-semibold leading-none transition-colors duration-300",
                                         unsafe === mode.value &&
                                             `${mode.active} text-[#0D1220]`
                                     )}
@@ -163,7 +155,7 @@ const Security = () => {
                     >
                         <div className="text-dim">
                             {unsafe
-                                ? "// input is glued into the query"
+                                ? "// input is joined into the query"
                                 : "// input is sent separately, as text"}
                         </div>
                         <div>db.query(</div>
@@ -193,14 +185,14 @@ const Security = () => {
                         <div
                             key={result.title}
                             className={cn(
-                                "result flex min-h-[7.2em] flex-col gap-1.5 rounded-2xl px-6 py-[22px] text-ground",
+                                "result flex min-h-[7.2em] flex-col gap-1.5 rounded-lg border px-6 py-5 text-ink",
                                 result.color
                             )}
                         >
-                            <strong className="font-display text-[clamp(21px,1.9vw,26px)] font-bold leading-[1.2] tracking-[-0.025em]">
+                            <strong className="font-display text-xl font-semibold leading-[1.2] tracking-[-0.025em]">
                                 {result.title}
                             </strong>
-                            <span className="text-[17px] leading-normal">
+                            <span className="text-base leading-normal">
                                 {result.text}
                             </span>
                         </div>

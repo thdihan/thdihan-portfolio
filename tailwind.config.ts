@@ -23,7 +23,6 @@ const config: Config = {
                 sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
                 display: ["var(--font-sora)", "sans-serif"],
                 mono: ["var(--font-jetbrains-mono)", "monospace"],
-                bangla: ["var(--font-hind-siliguri)", "sans-serif"],
             },
             colors: {
                 ground: "#0B1224",
@@ -33,8 +32,6 @@ const config: Config = {
                 edge: "rgb(148 178 255 / <alpha-value>)",
                 azure: "#8AB8FF",
                 blush: "#FF9DB0",
-                mango: "#FFB45C",
-                mint: "#7FDCC0",
                 border: "hsl(var(--border))",
                 input: "hsl(var(--input))",
                 ring: "hsl(var(--ring))",

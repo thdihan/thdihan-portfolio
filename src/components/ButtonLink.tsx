@@ -16,10 +16,10 @@ const ButtonLink = ({ href, primary, children }: ButtonLinkProps) => {
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
             className={cn(
-                "press rounded-[14px] border px-[25px] py-[15px] text-[17px] font-semibold underline-offset-[.2em] hover:underline",
+                "inline-flex min-h-12 items-center rounded-lg border px-5 font-medium transition-colors duration-200",
                 primary
-                    ? "border-blue-500 bg-blue-500 text-[#071022] shadow-[0_10px_24px_-12px_rgba(2,6,18,.8)]"
-                    : "border-edge/30 bg-edge/[.08] text-ink"
+                    ? "border-ink bg-ink text-ground hover:border-white hover:bg-white"
+                    : "border-edge/30 text-ink hover:border-edge/60 hover:bg-edge/[.08]"
             )}
         >
             {children}
