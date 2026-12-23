@@ -5,7 +5,6 @@ import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
  * Runs the scroll animations for the whole page. Sections opt in with data
  * attributes, so the page stays complete and readable without JavaScript.
  *
- * - data-scramble: decodes the text when it comes into view
  * - data-reveal: rises into place
  * - data-draw: grows downwards as the page scrolls
  */
@@ -14,22 +13,6 @@ const Motion = () => {
         const media = gsap.matchMedia();
 
         media.add(MOTION_OK, () => {
-            gsap.utils.toArray<HTMLElement>("[data-scramble]").forEach((el) => {
-                gsap.to(el, {
-                    duration: 1,
-                    ease: "none",
-                    scrambleText: {
-                        text: el.textContent ?? "",
-                        chars: "01<>/{}=",
-                    },
-                    scrollTrigger: {
-                        trigger: el,
-                        start: "top 88%",
-                        once: true,
-                    },
-                });
-            });
-
             const hidden = gsap.utils
                 .toArray<HTMLElement>("[data-reveal]")
                 .filter((el) => el.getBoundingClientRect().top > innerHeight);
