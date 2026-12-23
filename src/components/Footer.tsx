@@ -10,7 +10,7 @@ const Footer = () => (
             intro="Need help with a web or mobile product? I’m based in Bangladesh, and LinkedIn is the best place to reach me."
         >
             <div className="flex flex-wrap gap-3">
-                <ButtonLink href={links.linkedin} primary>
+                <ButtonLink href={links.linkedin} variant="linkedin">
                     LinkedIn
                 </ButtonLink>
                 <ButtonLink href={links.github}>GitHub</ButtonLink>

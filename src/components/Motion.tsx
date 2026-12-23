@@ -17,17 +17,17 @@ const Motion = () => {
                 .toArray<HTMLElement>("[data-reveal]")
                 .filter((el) => el.getBoundingClientRect().top > innerHeight);
             /* Opacity only: hidden content must stay reachable by keyboard. */
-            gsap.set(hidden, { opacity: 0, y: 28 });
+            gsap.set(hidden, { opacity: 0, y: 64 });
             ScrollTrigger.batch(hidden, {
-                start: "top 92%",
+                start: "top 88%",
                 once: true,
                 onEnter: (items) =>
                     gsap.to(items, {
                         opacity: 1,
                         y: 0,
-                        duration: 0.7,
+                        duration: 0.9,
                         ease: "power3.out",
-                        stagger: 0.09,
+                        stagger: 0.14,
                         overwrite: true,
                         clearProps: "transform,opacity",
                     }),

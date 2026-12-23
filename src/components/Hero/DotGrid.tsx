@@ -20,15 +20,17 @@ const float GAP = 32.0;
 void main() {
     vec2 px = vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y);
     vec2 centre = (floor(px / GAP) + 0.5) * GAP;
-    float dot = 1.0 - smoothstep(0.8, 1.7, distance(px, centre));
 
-    /* One soft band of light drifts slowly across the grid. */
-    float along = (centre.x + centre.y * 0.6) / 1100.0 - uTime * 0.07;
-    float wave = pow(0.5 + 0.5 * cos(along * 6.2832), 5.0);
-    float near = 1.0 - smoothstep(0.0, 200.0, distance(centre, uPointer));
+    /* A band of light sweeps across the grid, and its dots grow. */
+    float along = (centre.x + centre.y * 0.6) / 1100.0 - uTime * 0.16;
+    float wave = pow(0.5 + 0.5 * cos(along * 6.2832), 4.0);
+    float near = 1.0 - smoothstep(0.0, 220.0, distance(centre, uPointer));
+    float lift = clamp(wave + near, 0.0, 1.0);
 
-    float light = 0.16 + wave * 0.5 + near * 0.4;
-    vec3 color = mix(vec3(0.45, 0.50, 0.58), vec3(0.176, 0.710, 0.541), clamp(wave + near, 0.0, 1.0));
+    float radius = mix(1.1, 2.6, lift);
+    float dot = 1.0 - smoothstep(radius - 0.5, radius + 0.5, distance(px, centre));
+    float light = mix(0.2, 0.95, lift);
+    vec3 color = mix(vec3(0.45, 0.50, 0.58), vec3(0.176, 0.710, 0.541), lift);
 
     /* Calm behind the text, and soft at the bottom edge. */
     float quiet = mix(0.35, 1.0, smoothstep(0.5, 1.2, length((px / uSize - 0.5) / vec2(0.42, 0.34))));

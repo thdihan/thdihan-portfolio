@@ -13,10 +13,11 @@ const Hero = () => {
             gsap.matchMedia().add(MOTION_OK, () => {
                 gsap.from("[data-hero-item]", {
                     opacity: 0,
-                    y: 16,
-                    duration: 0.7,
+                    y: 32,
+                    duration: 0.9,
+                    delay: 0.3,
                     ease: "power3.out",
-                    stagger: 0.12,
+                    stagger: 0.18,
                 });
             });
         },
@@ -45,7 +46,7 @@ const Hero = () => {
                     data-hero-item
                     className="mt-10 flex flex-wrap justify-center gap-3"
                 >
-                    <ButtonLink href="#work" primary>
+                    <ButtonLink href="#work" variant="primary">
                         View work
                     </ButtonLink>
                     <ButtonLink href={links.github}>GitHub</ButtonLink>

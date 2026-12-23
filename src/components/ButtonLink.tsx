@@ -1,13 +1,24 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
+const variants = {
+    primary: "signal-button border-signal/50 tracking-[.28em]",
+    linkedin:
+        "border-[#0A66C2] bg-[#0A66C2] text-white hover:border-[#004182] hover:bg-[#004182]",
+    outline: "border-line bg-ground text-soft hover:border-soft hover:text-ink",
+};
+
 type ButtonLinkProps = {
     href: string;
-    primary?: boolean;
+    variant?: keyof typeof variants;
     children: ReactNode;
 };
 
-const ButtonLink = ({ href, primary, children }: ButtonLinkProps) => {
+const ButtonLink = ({
+    href,
+    variant = "outline",
+    children,
+}: ButtonLinkProps) => {
     const external = href.startsWith("http");
 
     return (
@@ -17,9 +28,7 @@ const ButtonLink = ({ href, primary, children }: ButtonLinkProps) => {
             rel={external ? "noopener noreferrer" : undefined}
             className={cn(
                 "inline-flex min-h-12 items-center rounded-sm border px-6 font-bold uppercase transition-colors duration-200",
-                primary
-                    ? "signal-button border-signal/50 tracking-[.28em]"
-                    : "border-line bg-ground text-soft hover:border-soft hover:text-ink"
+                variants[variant]
             )}
         >
             {children}
