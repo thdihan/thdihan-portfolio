@@ -15,36 +15,36 @@ const runLogin = (input: string, unsafe: boolean) => {
 
     if (!name)
         return {
-            color: "border-edge/25 bg-edge/[.06]",
+            color: "border-line bg-panel",
             title: "Enter a username",
             text: "Type a name, or use one of the examples.",
         };
     if (unsafe && alwaysTrue.test(name))
         return {
-            color: "border-blush/40 bg-blush/10 [&_strong]:text-blush",
+            color: "border-alert/40 bg-alert/10 [&_strong]:text-alert",
             title: "All 3 accounts returned",
             text: "The quote closed the string early, so 1=1 ran as part of the query. The admin account is exposed.",
         };
     if (unsafe && name.includes("'"))
         return {
-            color: "border-blush/40 bg-blush/10 [&_strong]:text-blush",
+            color: "border-alert/40 bg-alert/10 [&_strong]:text-alert",
             title: "The database threw an error",
             text: "An unescaped quote broke the query, which tells an attacker the input is not protected.",
         };
     if (accounts.includes(name.toLowerCase()))
         return {
-            color: "border-azure/40 bg-azure/10 [&_strong]:text-azure",
+            color: "border-signal/40 bg-signal/10 [&_strong]:text-signal",
             title: "One account found",
             text: `The query matched ${name}, and no one else.`,
         };
     if (name.includes("'"))
         return {
-            color: "border-azure/40 bg-azure/10 [&_strong]:text-azure",
+            color: "border-signal/40 bg-signal/10 [&_strong]:text-signal",
             title: "Injection blocked",
             text: "The input was treated as plain text. No account has that name.",
         };
     return {
-        color: "border-edge/25 bg-edge/[.06]",
+        color: "border-line bg-panel",
         title: "No account found",
         text: `There is no account named ${name}. Try ana, ben or admin.`,
     };
@@ -60,7 +60,7 @@ const Input = ({
     <span
         className={cn(
             "rounded px-1 py-0.5",
-            unsafe ? "bg-blush text-[#2B0719]" : "bg-azure text-[#071022]"
+            unsafe ? "bg-alert text-[#2B0719]" : "bg-signal text-[#071022]"
         )}
     >
         {children}
@@ -78,8 +78,8 @@ const Security = () => {
         { label: "SQL injection", value: attack },
     ];
     const modes = [
-        { label: "Vulnerable", value: true, active: "bg-blush" },
-        { label: "Parameterized", value: false, active: "bg-azure" },
+        { label: "Vulnerable", value: true, active: "bg-alert" },
+        { label: "Parameterized", value: false, active: "bg-signal" },
     ];
 
     return (
@@ -88,7 +88,10 @@ const Security = () => {
             title="Security in practice"
             intro="I’m studying application security to write safer code. This is SQL injection, a common way logins are broken, next to the one-line fix."
         >
-            <div className="reveal flex flex-wrap overflow-hidden rounded-lg border border-edge/[.18] bg-[#0F1830]">
+            <div
+                data-reveal
+                className="flex flex-wrap overflow-hidden rounded-sm border border-line bg-panel"
+            >
                 <div className="flex min-w-0 flex-[5_1_300px] flex-col justify-center gap-6 p-[clamp(22px,3vw,44px)]">
                     <div className="flex flex-col gap-2.5">
                         <label
@@ -105,7 +108,7 @@ const Security = () => {
                             autoComplete="off"
                             autoCapitalize="none"
                             spellCheck={false}
-                            className="h-[52px] w-full rounded-lg border border-[#6279B4] bg-ground px-[18px] font-mono text-lg"
+                            className="h-[52px] w-full rounded-sm border border-[#6B7285] bg-ground px-[18px] font-mono text-lg"
                         />
                         <div className="flex flex-wrap gap-2">
                             {examples.map((example) => (
@@ -113,7 +116,7 @@ const Security = () => {
                                     key={example.label}
                                     type="button"
                                     onClick={() => setName(example.value)}
-                                    className="min-h-11 rounded-lg border border-edge/30 px-4 font-medium leading-none"
+                                    className="min-h-11 rounded-sm border border-line px-4 font-medium leading-none"
                                 >
                                     {example.label}
                                 </button>
@@ -127,7 +130,7 @@ const Security = () => {
                         <div
                             role="group"
                             aria-label="Query type"
-                            className="inline-flex gap-1 rounded-lg border border-edge/20 bg-ground p-1"
+                            className="inline-flex gap-1 rounded-sm border border-line bg-ground p-1"
                         >
                             {modes.map((mode) => (
                                 <button
@@ -136,7 +139,7 @@ const Security = () => {
                                     onClick={() => setUnsafe(mode.value)}
                                     aria-pressed={unsafe === mode.value}
                                     className={cn(
-                                        "min-h-11 rounded-md px-5 font-semibold leading-none transition-colors duration-300",
+                                        "min-h-11 rounded-sm px-5 font-semibold leading-none transition-colors duration-300",
                                         unsafe === mode.value &&
                                             `${mode.active} text-[#0D1220]`
                                     )}
@@ -148,12 +151,12 @@ const Security = () => {
                     </div>
                 </div>
 
-                <div className="flex min-w-0 flex-[7_1_320px] flex-col gap-7 bg-[#080D1B] p-[clamp(22px,3vw,44px)]">
+                <div className="flex min-w-0 flex-[7_1_320px] flex-col gap-7 bg-ground p-[clamp(22px,3vw,44px)]">
                     <div
                         key={unsafe ? "unsafe" : "fixed"}
-                        className="code-lines min-h-[10.8em] font-mono text-[clamp(15px,1.3vw,18px)] leading-[1.8] text-[#D2DCF0] [overflow-wrap:anywhere]"
+                        className="code-lines min-h-[10.8em] font-mono text-[clamp(15px,1.3vw,18px)] leading-[1.8] text-ink [overflow-wrap:anywhere]"
                     >
-                        <div className="text-dim">
+                        <div className="text-soft">
                             {unsafe
                                 ? "// input is joined into the query"
                                 : "// input is sent separately, as text"}
@@ -185,11 +188,11 @@ const Security = () => {
                         <div
                             key={result.title}
                             className={cn(
-                                "result flex min-h-[7.2em] flex-col gap-1.5 rounded-lg border px-6 py-5 text-ink",
+                                "result flex min-h-[7.2em] flex-col gap-1.5 rounded-sm border px-6 py-5 text-ink",
                                 result.color
                             )}
                         >
-                            <strong className="font-display text-xl font-semibold leading-[1.2] tracking-[-0.025em]">
+                            <strong className="text-xl font-semibold leading-[1.2] tracking-[-0.025em]">
                                 {result.title}
                             </strong>
                             <span className="text-base leading-normal">

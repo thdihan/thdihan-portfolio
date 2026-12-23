@@ -1,46 +1,79 @@
-import Image from "next/image";
-import stack from "@/assets/renders/stack.webp";
+"use client";
+import { useRef } from "react";
 import ButtonLink from "@/components/ButtonLink";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 import { links } from "@/lib/links";
+import CodeRain from "./CodeRain";
 
-const Hero = () => (
-    <section
-        id="top"
-        className="hero-dusk gutter relative flex min-h-[min(100svh,1000px)] items-center justify-center overflow-clip pb-16 pt-32"
-    >
-        <div className="hero-stack pointer-events-none absolute inset-0 flex items-center justify-center">
-            <Image
-                src={stack}
-                alt=""
-                priority
-                sizes="(max-width: 768px) 115vw, 820px"
-                className="w-[min(820px,115vw)] max-w-none brightness-[.85]"
-            />
-        </div>
-        <div className="relative text-center">
-            <h1 className="font-display text-[clamp(52px,9.4vw,144px)] font-semibold uppercase leading-[.98] tracking-[-0.03em] [text-shadow:0_0_.08em_rgba(5,10,26,.45)]">
-                <span className="word">
-                    <span>Tanvir</span>
-                </span>
-                <br />
-                <span className="word">
-                    <span>Hossain</span>
-                </span>{" "}
-                <span className="word">
-                    <span>Dihan</span>
-                </span>
-            </h1>
-            <p className="intro mt-7 text-balance font-mono text-[clamp(16px,1.6vw,22px)] leading-[1.6] [--delay:.4s] [text-shadow:0_2px_16px_rgba(5,10,26,.8)]">
-                Software engineer for web and mobile, learning cyber security
-            </p>
-            <div className="intro mt-9 flex flex-wrap justify-center gap-3 [--delay:.5s]">
-                <ButtonLink href="#work" primary>
-                    View work
-                </ButtonLink>
-                <ButtonLink href={links.github}>GitHub</ButtonLink>
+const NAME = "Tanvir Hossain Dihan";
+
+const Hero = () => {
+    const root = useRef<HTMLElement>(null);
+
+    useGSAP(
+        () => {
+            gsap.matchMedia().add(MOTION_OK, () => {
+                gsap.timeline()
+                    .to("[data-hero-name]", {
+                        duration: 1.5,
+                        ease: "none",
+                        scrambleText: {
+                            text: NAME,
+                            chars: "01<>/{}=#",
+                            speed: 0.6,
+                        },
+                    })
+                    .from(
+                        "[data-hero-item]",
+                        {
+                            opacity: 0,
+                            y: 16,
+                            duration: 0.7,
+                            ease: "power3.out",
+                            stagger: 0.12,
+                        },
+                        0.5
+                    );
+            });
+        },
+        { scope: root }
+    );
+
+    return (
+        <section
+            ref={root}
+            id="top"
+            className="gutter relative flex min-h-[min(100svh,900px)] items-center justify-center overflow-clip border-b border-line pb-16 pt-32"
+        >
+            <CodeRain />
+            <div className="relative max-w-[900px] text-center">
+                <h1
+                    aria-label={NAME}
+                    className="text-balance text-[clamp(36px,5.6vw,68px)] font-bold leading-[1.1] tracking-[-0.03em]"
+                >
+                    <span aria-hidden="true" data-hero-name>
+                        {NAME}
+                    </span>
+                </h1>
+                <p
+                    data-hero-item
+                    className="mx-auto mt-6 max-w-[46ch] text-pretty text-[clamp(16px,1.4vw,20px)] leading-[1.6] text-soft"
+                >
+                    Software engineer building web and mobile products, and
+                    learning cyber security.
+                </p>
+                <div
+                    data-hero-item
+                    className="mt-10 flex flex-wrap justify-center gap-3"
+                >
+                    <ButtonLink href="#work" primary>
+                        View work
+                    </ButtonLink>
+                    <ButtonLink href={links.github}>GitHub</ButtonLink>
+                </div>
             </div>
-        </div>
-    </section>
-);
+        </section>
+    );
+};
 
 export default Hero;

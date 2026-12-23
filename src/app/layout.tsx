@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { jetbrainsMono, sora } from "@/fonts";
-
-const geistSans = localFont({
-    src: "./fonts/GeistVF.woff",
-    variable: "--font-geist-sans",
-    weight: "100 900",
-});
+import { spaceMono } from "@/fonts";
 
 export const metadata: Metadata = {
     title: "Tanvir Hossain Dihan, software engineer",
@@ -22,10 +15,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html
-            lang="en"
-            className={`${geistSans.variable} ${sora.variable} ${jetbrainsMono.variable}`}
-        >
+        <html lang="en" className={spaceMono.variable}>
             <body className="overflow-x-clip bg-ground font-sans text-ink">
                 {children}
                 <Sonner />

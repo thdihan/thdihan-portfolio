@@ -1,4 +1,3 @@
-import { Plus } from "lucide-react";
 import Section from "./Section";
 
 const entries = [
@@ -31,50 +30,57 @@ const entries = [
 
 const Experience = () => (
     <Section id="experience" title="Experience and education">
-        <div className="mx-auto grid max-w-[880px] gap-3">
-            {entries.map((entry, index) => (
-                <details
-                    key={entry.role}
-                    open={index === 0}
-                    className="entry reveal rounded-lg bg-[#132B5C]"
-                >
-                    <summary className="flex min-h-[72px] cursor-pointer list-none items-center gap-x-6 px-[clamp(18px,2.4vw,28px)] py-4 [&::-webkit-details-marker]:hidden">
-                        <span className="grow">
-                            <span className="block text-lg font-semibold leading-[1.4]">
-                                {entry.role}
-                            </span>
-                            <span className="block leading-normal text-[#CFDAF0]">
-                                {entry.place}
-                            </span>
-                            <span className="mt-1 block font-mono text-sm text-azure sm:hidden">
-                                {entry.period}
-                            </span>
-                        </span>
-                        <span className="shrink-0 font-mono text-sm text-azure max-sm:hidden">
-                            {entry.period}
-                        </span>
-                        <Plus
+        <div className="relative pl-8 md:pl-12">
+            <span
+                aria-hidden="true"
+                className="absolute inset-y-2 left-[5px] w-px bg-line"
+            />
+            <span
+                aria-hidden="true"
+                data-draw
+                className="absolute inset-y-2 left-[5px] w-px bg-signal"
+            />
+            <ol className="grid gap-3">
+                {entries.map((entry) => (
+                    <li key={entry.role} className="relative">
+                        <span
                             aria-hidden="true"
-                            className="entry-icon size-5 shrink-0 text-azure"
+                            className="absolute -left-8 top-8 size-[11px] border border-signal bg-ground md:-left-12"
                         />
-                    </summary>
-                    <div className="border-t border-edge/20 px-[clamp(18px,2.4vw,28px)] pb-6 pt-5 leading-[1.65] text-[#CFDAF0]">
-                        <p className="max-w-[68ch] text-pretty">
-                            {entry.description}
-                        </p>
-                        {entry.link && (
-                            <a
-                                href={entry.link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-2 inline-flex min-h-11 items-center font-medium text-azure underline-offset-4 hover:underline"
-                            >
-                                {entry.link.label}
-                            </a>
-                        )}
-                    </div>
-                </details>
-            ))}
+                        <div
+                            data-reveal
+                            className="grid gap-x-8 gap-y-4 rounded-sm border border-line bg-panel p-6 md:grid-cols-[1fr_1.35fr]"
+                        >
+                            <div>
+                                <p className="text-sm leading-normal text-signal">
+                                    {entry.period}
+                                </p>
+                                <h3 className="mt-2 text-xl font-bold leading-[1.35] tracking-[-0.02em]">
+                                    {entry.role}
+                                </h3>
+                                <p className="mt-1 leading-normal text-soft">
+                                    {entry.place}
+                                </p>
+                            </div>
+                            <div className="leading-[1.65] text-soft">
+                                <p className="max-w-[64ch] text-pretty">
+                                    {entry.description}
+                                </p>
+                                {entry.link && (
+                                    <a
+                                        href={entry.link.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="mt-2 inline-flex min-h-11 items-center font-bold text-signal underline-offset-4 hover:underline"
+                                    >
+                                        {entry.link.label}
+                                    </a>
+                                )}
+                            </div>
+                        </div>
+                    </li>
+                ))}
+            </ol>
         </div>
     </Section>
 );

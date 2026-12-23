@@ -23,7 +23,7 @@
         --border: 217.2 32.6% 17.5%;
         --input: 217.2 32.6% 17.5%;
         --ring: 212.7 26.8% 83.9%;
-        --radius: 0.5rem;
+        --radius: 0.375rem;
         --pink: #f472b6;
         --blue-glow: #3b82f6;
     }
@@ -39,12 +39,12 @@
     a:focus-visible,
     button:focus-visible,
     input:focus-visible {
-        outline: 3px solid #8ab8ff;
+        outline: 3px solid #2db58a;
         outline-offset: 3px;
     }
 
     ::selection {
-        background: #8ab8ff;
+        background: #2db58a;
         color: #0b1224;
     }
 }
@@ -75,100 +75,53 @@
 
 /* ---------- Portfolio design ---------- */
 
-/* Dusk glow behind the hero, fading into the page colour at the bottom. */
-.hero-dusk {
-    background:
-        linear-gradient(180deg, transparent 72%, #0b1224 100%),
-        radial-gradient(
-            ellipse 85% 75% at 50% 58% in oklab,
-            #1d4c8f 0%,
-            #143566 38%,
-            #0e2041 68%,
-            #0b1224 100%
-        );
-}
-
-.footer-dusk {
-    background: #0b1224
-        linear-gradient(
-            180deg in oklab,
-            #0b1224 0%,
-            #0d1b36 30%,
-            #112d57 55%,
-            #184580 78%,
-            #2160a6 100%
-        );
-}
-
 @layer components {
     .gutter {
         @apply px-[clamp(20px,4.5vw,64px)];
     }
-}
 
-.entry[open] .entry-icon {
-    transform: rotate(45deg);
-}
-
-/* Masks each word of the name while it rises into view. */
-.word {
-    display: inline-block;
-    clip-path: inset(-12% -6% -8% -6%);
-}
-
-.word > span {
-    display: inline-block;
-}
-
-/* ---------- Motion: everything is visible and still without it ---------- */
-
-@media (prefers-reduced-motion: no-preference) {
-    :root {
-        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    /* Green that is brightest in the middle, over a faint grid. */
+    .signal-button {
+        color: #f2f4f8;
+        background:
+            repeating-linear-gradient(
+                90deg,
+                rgb(45 181 138 / 0.12) 0 1px,
+                transparent 1px 12px
+            ),
+            radial-gradient(ellipse at center, #1c6b53, #12362d 85%) #12362d;
+        background-size:
+            auto,
+            200% 100%;
+        background-position: center;
     }
 
+    .signal-button:hover {
+        border-color: #2db58a;
+        background-color: #1c6b53;
+        background-size:
+            auto,
+            340% 200%;
+    }
+}
+
+/* ---------- Motion that needs no JavaScript ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
     html {
         scroll-behavior: smooth;
     }
 
-    /* Opening sequence */
-    .word > span {
-        animation: word-rise 0.9s var(--ease-out) backwards;
-    }
-
-    .word:nth-child(2) > span {
-        animation-delay: 0.08s;
-    }
-
-    .word:nth-child(3) > span {
-        animation-delay: 0.16s;
-    }
-
-    .intro {
-        animation: fade-rise 0.8s var(--delay, 0s) var(--ease-out) backwards;
-        --rise: 16px;
-    }
-
-    .hero-stack img {
-        animation: stack-rise 1.4s var(--ease-out) backwards;
-    }
-
-    /* Hover */
     .project img {
-        transition: transform 0.8s var(--ease-out);
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .project:hover img {
-        transform: scale(1.035);
+        transform: scale(1.05);
     }
 
-    .entry-icon {
-        transition: transform 0.3s var(--ease-out);
-    }
-
-    /* Login demo */
     .code-lines > div {
-        animation: line-in 0.4s var(--ease-out) backwards;
+        animation: line-in 0.35s ease-out backwards;
     }
 
     .code-lines > div:nth-child(n + 3) {
@@ -180,62 +133,7 @@
     }
 
     .result {
-        animation: result-in 0.45s var(--ease-out);
-    }
-
-    /* Scroll reveals, where the browser supports them */
-    @supports (animation-timeline: view()) {
-        .reveal {
-            animation: scroll-in linear both;
-            animation-timeline: view();
-            animation-range: entry 0% entry min(100%, 260px);
-        }
-
-        /* The menu bar fills in once you leave the top. */
-        .site-header {
-            animation: bar-in linear both;
-            animation-timeline: scroll();
-            animation-range: 0 240px;
-        }
-
-        /* The stack sinks slower than the page as you scroll away. */
-        .hero-stack {
-            animation: stack-drift linear both;
-            animation-timeline: scroll();
-            animation-range: 0 100vh;
-        }
-    }
-}
-
-@keyframes word-rise {
-    from {
-        transform: translateY(112%);
-    }
-}
-
-@keyframes bar-in {
-    from {
-        background-color: transparent;
-    }
-}
-
-@keyframes stack-rise {
-    from {
-        opacity: 0;
-        transform: translateY(80px) scale(0.94);
-    }
-}
-
-@keyframes stack-drift {
-    to {
-        transform: translateY(18%);
-    }
-}
-
-@keyframes fade-rise {
-    from {
-        opacity: 0;
-        transform: translateY(var(--rise));
+        animation: line-in 0.35s ease-out;
     }
 }
 
@@ -243,19 +141,5 @@
     from {
         opacity: 0;
         transform: translateX(-8px);
-    }
-}
-
-@keyframes result-in {
-    from {
-        opacity: 0.2;
-        transform: translateY(8px);
-    }
-}
-
-@keyframes scroll-in {
-    from {
-        opacity: 0;
-        translate: 0 24px;
     }
 }

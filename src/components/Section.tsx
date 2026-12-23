@@ -8,14 +8,19 @@ type SectionProps = {
 };
 
 const Section = ({ id, title, intro, children }: SectionProps) => (
-    <section id={id} className="gutter pt-[clamp(96px,12vw,176px)]">
+    <section id={id} className="gutter scroll-mt-0 pt-[clamp(88px,10vw,144px)]">
         <div className="mx-auto max-w-[1200px]">
-            <div className="reveal mx-auto mb-[clamp(36px,4.4vw,64px)] max-w-[760px] text-center">
-                <h2 className="text-balance font-display text-[clamp(36px,5.2vw,72px)] font-semibold leading-[1.06] tracking-[-0.035em]">
-                    {title}
+            <div className="mb-[clamp(28px,3.4vw,48px)]">
+                <h2
+                    aria-label={title}
+                    className="text-[clamp(28px,3.4vw,44px)] font-bold leading-[1.15] tracking-[-0.03em]"
+                >
+                    <span aria-hidden="true" data-scramble>
+                        {title}
+                    </span>
                 </h2>
                 {intro && (
-                    <p className="mx-auto mt-5 max-w-[56ch] text-pretty text-lg leading-[1.6] text-soft">
+                    <p className="mt-4 max-w-[64ch] text-pretty leading-[1.65] text-soft">
                         {intro}
                     </p>
                 )}

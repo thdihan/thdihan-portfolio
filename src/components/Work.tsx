@@ -1,11 +1,11 @@
 import Image, { type StaticImageData } from "next/image";
-import cards from "@/assets/renders/polashi.webp";
-import blocks from "@/assets/renders/website-builder.webp";
-import fitnessShop from "@/assets/renders/fitness-shop.webp";
-import healthConnect from "@/assets/renders/health-connect.webp";
-import insightForm from "@/assets/renders/insight-form.webp";
-import kothaBritto from "@/assets/renders/kotha-britto.webp";
-import { cn } from "@/lib/utils";
+import fitnessShop from "@/assets/thumbnails/fitness-shop.webp";
+import healthConnect from "@/assets/thumbnails/health-connect.webp";
+import insightForm from "@/assets/thumbnails/insight-form.webp";
+import kothaBritto from "@/assets/thumbnails/kotha-britto.webp";
+import polashi from "@/assets/thumbnails/polashi.webp";
+import websiteBuilder from "@/assets/thumbnails/website-builder.webp";
+import Section from "./Section";
 
 type Project = {
     title: string;
@@ -17,36 +17,35 @@ type Project = {
     alt: string;
 };
 
-const featured: Project = {
-    title: "Insight Form",
-    kind: "Form builder",
-    description:
-        "Clients build their own forms from sections and five field types, reorder fields by dragging, then share a link and collect responses.",
-    technologies: "Next.js, React Hook Form, Prisma, PostgreSQL",
-    github: "https://github.com/thdihan/insight-forms",
-    image: insightForm,
-    alt: "Insight Form's builder on a laptop, with the finished form on a phone",
-};
-
 const projects: Project[] = [
+    {
+        title: "Insight Form",
+        kind: "Form builder",
+        description:
+            "Clients build their own forms from five field types, reorder them by dragging, then share a link and collect responses.",
+        technologies: "Next.js, React Hook Form, Prisma, PostgreSQL",
+        github: "https://github.com/thdihan/insight-forms",
+        image: insightForm,
+        alt: "Thumbnail: Build any form, with floating form fields and a cursor",
+    },
     {
         title: "Health Connect",
         kind: "Telemedicine platform",
         description:
-            "Patients find a doctor, book an appointment, then consult over video and chat. Doctors write e-prescriptions from their own dashboard.",
+            "Patients find a doctor, book an appointment, then consult over video and chat. Doctors write e-prescriptions.",
         technologies: "React, Node.js, Express, Prisma, PostgreSQL",
         github: "https://github.com/thdihan/health-connect-backend-nodejs",
         image: healthConnect,
-        alt: "Health Connect's doctor search on a tablet",
+        alt: "Thumbnail: Your doctor, online, with a booking phone and a stethoscope",
     },
     {
         title: "Kotha-Britto",
         kind: "Banglish language platform",
         description:
-            "Turns Banglish, Bangla typed in Roman letters, into Bangla script. Retrieval-augmented generation gives its chatbot the right context.",
+            "Turns Banglish, Bangla typed in Roman letters, into Bangla script, with a chatbot that uses retrieval for context.",
         technologies: "Gemini, React, Redux Toolkit, Express, MongoDB",
         image: kothaBritto,
-        alt: "Kotha-Britto's table of Banglish and Bangla sentences on a tablet",
+        alt: "Thumbnail: Banglish to Bangla, with two speech bubbles",
     },
     {
         title: "PH Fitness Shop",
@@ -56,7 +55,7 @@ const projects: Project[] = [
         technologies: "React, Redux Toolkit, Express, MongoDB",
         github: "https://github.com/thdihan/ph-fitness-shop",
         image: fitnessShop,
-        alt: "PH Fitness Shop's product editor on a laptop",
+        alt: "Thumbnail: Shop the gym, with a large dumbbell",
     },
     {
         title: "Polashi",
@@ -65,8 +64,8 @@ const projects: Project[] = [
             "A hidden-role card game about the Battle of Polashi, played together from separate phones.",
         technologies: "Flutter, Dart, Firebase",
         github: "https://github.com/thdihan/polashi_flutter_game",
-        image: cards,
-        alt: "Three playing cards titled Polashi in Bangla",
+        image: polashi,
+        alt: "Thumbnail: Trust no one, with three Polashi playing cards",
     },
     {
         title: "Portfolio Website Builder",
@@ -74,90 +73,55 @@ const projects: Project[] = [
         description:
             "Drag sections into place and choose a theme to put together a portfolio site.",
         technologies: "Next.js, TypeScript, Tailwind CSS",
-        image: blocks,
-        alt: "Blocks being arranged into a page layout",
+        image: websiteBuilder,
+        alt: "Thumbnail: Drag, drop, done, with page blocks being arranged",
     },
 ];
 
-const Details = ({ project }: { project: Project }) => (
-    <>
-        <p className="font-mono text-sm text-azure">{project.kind}</p>
-        <h3 className="mt-2 font-display text-[24px] font-semibold leading-[1.25] tracking-[-0.02em]">
-            {project.title}
-        </h3>
-        <p className="mt-3 max-w-[56ch] text-pretty leading-[1.65] text-soft">
-            {project.description}
-        </p>
-        <p className="mt-4 text-[15px] leading-normal">
-            {project.technologies}
-        </p>
-        {project.github && (
-            <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View code for ${project.title}`}
-                className="mt-2 inline-flex min-h-11 items-center font-medium text-azure underline-offset-4 hover:underline"
-            >
-                View code
-            </a>
-        )}
-    </>
-);
-
 const Work = () => (
-    <section
+    <Section
         id="work"
-        className="gutter overflow-x-clip pt-[clamp(96px,12vw,176px)]"
+        title="Selected work"
+        intro="Web and mobile products I’ve built, alone and in teams."
     >
-        <div className="mx-auto max-w-[1200px]">
-            <div className="grid items-center gap-x-8 gap-y-10 md:grid-cols-[1fr_1.45fr]">
-                <div className="reveal">
-                    <h2 className="font-display text-[clamp(52px,7.6vw,108px)] font-semibold leading-[.98] tracking-[-0.045em]">
-                        Selected work
-                    </h2>
-                    <div className="mt-10 max-md:hidden">
-                        <Details project={featured} />
+        <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project) => (
+                <article key={project.title} data-reveal className="project">
+                    <div className="overflow-clip rounded-lg">
+                        <Image
+                            src={project.image}
+                            alt={project.alt}
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 390px"
+                            className="aspect-video w-full object-cover"
+                        />
                     </div>
-                </div>
-                <div className="featured-render reveal md:-mr-[clamp(0px,6vw,96px)]">
-                    <Image
-                        src={featured.image}
-                        alt={featured.alt}
-                        sizes="(max-width: 768px) 110vw, 780px"
-                        className="w-full max-md:-mx-[6%] max-md:w-[112%] max-md:max-w-none"
-                    />
-                </div>
-                <div className="reveal md:hidden">
-                    <Details project={featured} />
-                </div>
-            </div>
-
-            <div className="mt-[clamp(56px,7vw,104px)] grid gap-6 md:grid-cols-6">
-                {projects.map((project, index) => (
-                    <article
-                        key={project.title}
-                        className={cn(
-                            "project reveal flex flex-col overflow-clip rounded-lg bg-[#0F1830]",
-                            index < 2 ? "md:col-span-3" : "md:col-span-2"
-                        )}
-                    >
-                        <div className="overflow-clip">
-                            <Image
-                                src={project.image}
-                                alt={project.alt}
-                                sizes="(max-width: 768px) 100vw, 590px"
-                                className="aspect-[16/11] w-full object-cover"
-                            />
-                        </div>
-                        <div className="p-[clamp(22px,2.4vw,32px)]">
-                            <Details project={project} />
-                        </div>
-                    </article>
-                ))}
-            </div>
+                    <h3 className="mt-5 text-xl font-bold leading-[1.3] tracking-[-0.02em]">
+                        {project.title}
+                    </h3>
+                    <p className="mt-1 text-sm leading-normal text-signal">
+                        {project.kind}
+                    </p>
+                    <p className="mt-3 text-pretty leading-[1.65] text-soft">
+                        {project.description}
+                    </p>
+                    <p className="mt-3 text-sm leading-[1.6]">
+                        {project.technologies}
+                    </p>
+                    {project.github && (
+                        <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`View code for ${project.title}`}
+                            className="mt-1 inline-flex min-h-11 items-center font-bold text-signal underline-offset-4 hover:underline"
+                        >
+                            View code
+                        </a>
+                    )}
+                </article>
+            ))}
         </div>
-    </section>
+    </Section>
 );
 
 export default Work;

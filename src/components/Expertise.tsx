@@ -42,34 +42,43 @@ const skills = [
 
 const Expertise = () => (
     <Section id="expertise" title="Expertise">
-        <div className="reveal grid border border-edge/30 md:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-3">
             {areas.map(({ Icon, title, tools, description }) => (
                 <div
                     key={title}
-                    className="border-edge/30 p-[clamp(24px,3vw,40px)] max-md:border-b max-md:last:border-b-0 md:border-r md:last:border-r-0"
+                    data-reveal
+                    className="rounded-sm border border-line bg-panel p-6"
                 >
                     <Icon
                         aria-hidden="true"
-                        className="size-9 text-azure"
+                        className="size-8 text-signal"
                         strokeWidth={1.25}
                     />
-                    <h3 className="mt-6 font-display text-[24px] font-semibold leading-[1.25] tracking-[-0.02em]">
+                    <h3 className="mt-6 text-xl font-bold leading-[1.3] tracking-[-0.02em]">
                         {title}
                     </h3>
-                    <p className="mt-1.5 font-mono text-[15px] leading-normal text-azure">
+                    <p className="mt-1 text-sm leading-normal text-signal">
                         {tools}
                     </p>
-                    <p className="mt-5 text-pretty leading-[1.65] text-soft">
+                    <p className="mt-4 text-pretty leading-[1.65] text-soft">
                         {description}
                     </p>
                 </div>
             ))}
         </div>
-        <dl className="reveal mt-10 grid gap-x-[clamp(24px,3vw,40px)] gap-y-7 md:grid-cols-3">
+        <dl
+            data-reveal
+            className="mt-3 rounded-sm border border-line bg-panel px-6"
+        >
             {skills.map((skill) => (
-                <div key={skill.title}>
-                    <dt className="font-semibold">{skill.title}</dt>
-                    <dd className="mt-1.5 text-pretty leading-[1.65] text-soft">
+                <div
+                    key={skill.title}
+                    className="grid gap-x-8 gap-y-1 border-b border-line py-4 last:border-b-0 md:grid-cols-[180px_1fr]"
+                >
+                    <dt className="leading-[1.65] text-signal">
+                        {skill.title}
+                    </dt>
+                    <dd className="text-pretty leading-[1.65]">
                         {skill.items}
                     </dd>
                 </div>

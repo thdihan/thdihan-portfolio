@@ -1,13 +1,7 @@
-import { JetBrains_Mono, Sora } from "next/font/google";
+import { Space_Mono } from "next/font/google";
 
-export const sora = Sora({
-    weight: "600",
+export const spaceMono = Space_Mono({
+    weight: ["400", "700"],
     subsets: ["latin"],
-    variable: "--font-sora",
-});
-
-export const jetbrainsMono = JetBrains_Mono({
-    weight: ["400", "500", "600"],
-    subsets: ["latin"],
-    variable: "--font-jetbrains-mono",
+    variable: "--font-space-mono",
 });
