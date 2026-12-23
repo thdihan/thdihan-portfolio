@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import Section from "./Section";
 
 const entries = [
@@ -30,25 +31,35 @@ const entries = [
 
 const Experience = () => (
     <Section id="experience" title="Experience and education">
-        <ol className="border-b border-edge/[.16]">
-            {entries.map((entry) => (
-                <li
+        <div className="mx-auto grid max-w-[880px] gap-3">
+            {entries.map((entry, index) => (
+                <details
                     key={entry.role}
-                    className="reveal grid gap-x-8 gap-y-2 border-t border-edge/[.16] py-8 md:grid-cols-[200px_1fr_1.5fr]"
+                    open={index === 0}
+                    className="entry reveal rounded-lg bg-[#132B5C]"
                 >
-                    <p className="text-[15px] leading-[1.7] text-dim">
-                        {entry.period}
-                    </p>
-                    <div>
-                        <h3 className="text-lg font-semibold leading-[1.4]">
-                            {entry.role}
-                        </h3>
-                        <p className="mt-0.5 leading-normal text-soft">
-                            {entry.place}
-                        </p>
-                    </div>
-                    <div className="leading-[1.65] text-soft max-md:mt-2">
-                        <p className="max-w-[62ch] text-pretty">
+                    <summary className="flex min-h-[72px] cursor-pointer list-none items-center gap-x-6 px-[clamp(18px,2.4vw,28px)] py-4 [&::-webkit-details-marker]:hidden">
+                        <span className="grow">
+                            <span className="block text-lg font-semibold leading-[1.4]">
+                                {entry.role}
+                            </span>
+                            <span className="block leading-normal text-[#CFDAF0]">
+                                {entry.place}
+                            </span>
+                            <span className="mt-1 block font-mono text-sm text-azure sm:hidden">
+                                {entry.period}
+                            </span>
+                        </span>
+                        <span className="shrink-0 font-mono text-sm text-azure max-sm:hidden">
+                            {entry.period}
+                        </span>
+                        <Plus
+                            aria-hidden="true"
+                            className="entry-icon size-5 shrink-0 text-azure"
+                        />
+                    </summary>
+                    <div className="border-t border-edge/20 px-[clamp(18px,2.4vw,28px)] pb-6 pt-5 leading-[1.65] text-[#CFDAF0]">
+                        <p className="max-w-[68ch] text-pretty">
                             {entry.description}
                         </p>
                         {entry.link && (
@@ -56,15 +67,15 @@ const Experience = () => (
                                 href={entry.link.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="mt-1 inline-flex min-h-11 items-center font-medium text-azure underline-offset-4 hover:underline"
+                                className="mt-2 inline-flex min-h-11 items-center font-medium text-azure underline-offset-4 hover:underline"
                             >
                                 {entry.link.label}
                             </a>
                         )}
                     </div>
-                </li>
+                </details>
             ))}
-        </ol>
+        </div>
     </Section>
 );
 

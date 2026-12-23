@@ -1,40 +1,49 @@
 import { links } from "@/lib/links";
+import { cn } from "@/lib/utils";
 
 const items = [
+    { label: "Expertise", href: "#expertise" },
     { label: "Work", href: "#work" },
     { label: "Experience", href: "#experience" },
     { label: "Security", href: "#security" },
-    { label: "Skills", href: "#skills" },
+    { label: "Contact", href: "#contact", wideOnly: true },
 ];
 
 const linkStyle =
-    "inline-flex min-h-11 items-center text-[15px] font-medium underline-offset-4 transition-colors duration-200";
+    "inline-flex min-h-11 items-center font-mono text-[13px] transition-colors duration-200 sm:text-sm";
 
 const Navbar = () => (
-    <header className="gutter relative">
-        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-8 border-b border-edge/[.16] py-3">
-            <a href="#top" className={`${linkStyle} text-ink`}>
-                Tanvir Hossain Dihan
+    <header className="site-header gutter z-20 max-sm:absolute max-sm:inset-x-0 sm:sticky sm:top-0 sm:-mb-[68px] sm:h-[68px] sm:bg-ground/90">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-8 py-3">
+            <a href="#top" className={cn(linkStyle, "text-ink max-sm:text-sm")}>
+                Tanvir Dihan
             </a>
-            <nav aria-label="Main" className="flex flex-wrap gap-x-6">
+            <nav
+                aria-label="Main"
+                className="flex flex-wrap gap-x-4 max-sm:order-last max-sm:w-full max-sm:justify-between sm:gap-x-7"
+            >
                 {items.map((item) => (
                     <a
                         key={item.href}
                         href={item.href}
-                        className={`${linkStyle} text-soft hover:text-ink`}
+                        className={cn(
+                            linkStyle,
+                            "text-[#CFDAF0] hover:text-azure",
+                            item.wideOnly && "max-sm:hidden"
+                        )}
                     >
                         {item.label}
                     </a>
                 ))}
-                <a
-                    href={links.cv}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${linkStyle} text-ink hover:underline max-sm:hidden`}
-                >
-                    CV
-                </a>
             </nav>
+            <a
+                href={links.cv}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(linkStyle, "text-azure hover:text-ink")}
+            >
+                CV
+            </a>
         </div>
     </header>
 );

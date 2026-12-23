@@ -1,29 +1,44 @@
-import ButtonLink from "@/components/ButtonLink";
 import { links } from "@/lib/links";
+
+const contacts = [
+    { label: "LinkedIn", href: links.linkedin },
+    { label: "GitHub", href: links.github },
+    { label: "CV", href: links.cv },
+];
 
 const Footer = () => (
     <footer
         id="contact"
-        className="footer-dusk gutter mt-[clamp(72px,9vw,128px)] pb-10 pt-[clamp(56px,7vw,96px)]"
+        className="footer-dusk gutter mt-[clamp(96px,12vw,176px)] pb-10 pt-[clamp(80px,9vw,136px)]"
     >
-        <div className="mx-auto max-w-[1120px]">
-            <div className="reveal flex flex-wrap items-end justify-between gap-8">
+        <div className="mx-auto max-w-[1200px]">
+            <div className="reveal grid gap-x-12 gap-y-12 md:grid-cols-[1.4fr_1fr] md:items-end">
                 <div>
-                    <h2 className="font-display text-[clamp(28px,3vw,40px)] font-semibold leading-[1.15] tracking-[-0.025em]">
-                        Get in touch
+                    <h2 className="text-balance font-display text-[clamp(36px,5.2vw,72px)] font-semibold leading-[1.06] tracking-[-0.035em]">
+                        Open to new projects
                     </h2>
-                    <p className="mt-3 max-w-[44ch] text-lg leading-[1.6] text-[#CFDAF0]">
-                        I’m based in Bangladesh and open to collaborating on web
-                        and mobile products.
+                    <p className="mt-5 max-w-[44ch] text-pretty text-lg leading-[1.6] text-[#CFDAF0]">
+                        Need help with a web or mobile product? I’m based in
+                        Bangladesh, and LinkedIn is the best place to reach me.
                     </p>
                 </div>
-                <div className="flex flex-wrap gap-3">
-                    <ButtonLink href={links.linkedin} primary>
-                        LinkedIn
-                    </ButtonLink>
-                    <ButtonLink href={links.github}>GitHub</ButtonLink>
-                    <ButtonLink href={links.cv}>Download CV</ButtonLink>
-                </div>
+                <ul>
+                    {contacts.map((contact) => (
+                        <li
+                            key={contact.label}
+                            className="border-b border-edge/30"
+                        >
+                            <a
+                                href={contact.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block py-4 font-mono text-[clamp(20px,2vw,26px)] leading-normal transition-colors duration-200 hover:text-azure"
+                            >
+                                {contact.label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </div>
             <p className="mt-[clamp(56px,7vw,96px)] text-[15px] text-[#CFDAF0]">
                 Tanvir Hossain Dihan

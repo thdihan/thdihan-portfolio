@@ -19,7 +19,7 @@ const ButtonLink = ({ href, primary, children }: ButtonLinkProps) => {
                 "inline-flex min-h-12 items-center rounded-lg border px-5 font-medium transition-colors duration-200",
                 primary
                     ? "border-ink bg-ink text-ground hover:border-white hover:bg-white"
-                    : "border-edge/30 text-ink hover:border-edge/60 hover:bg-edge/[.08]"
+                    : "border-edge/40 bg-ground/50 text-ink hover:border-edge/60 hover:bg-ground/80"
             )}
         >
             {children}

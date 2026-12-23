@@ -1,9 +1,11 @@
 import Image, { type StaticImageData } from "next/image";
-import healthConnect from "@/assets/projects/health-connect.webp";
-import insightForm from "@/assets/projects/insight-form-public.webp";
-import kothaBritto from "@/assets/projects/kotha-britto.webp";
+import cards from "@/assets/renders/polashi.webp";
+import blocks from "@/assets/renders/website-builder.webp";
+import fitnessShop from "@/assets/renders/fitness-shop.webp";
+import healthConnect from "@/assets/renders/health-connect.webp";
+import insightForm from "@/assets/renders/insight-form.webp";
+import kothaBritto from "@/assets/renders/kotha-britto.webp";
 import { cn } from "@/lib/utils";
-import Section from "./Section";
 
 type Project = {
     title: string;
@@ -11,80 +13,82 @@ type Project = {
     description: string;
     technologies: string;
     github?: string;
-    image?: StaticImageData;
-    imageAlt?: string;
+    image: StaticImageData;
+    alt: string;
+};
+
+const featured: Project = {
+    title: "Insight Form",
+    kind: "Form builder",
+    description:
+        "Clients build their own forms from sections and five field types, reorder fields by dragging, then share a link and collect responses.",
+    technologies: "Next.js, React Hook Form, Prisma, PostgreSQL",
+    github: "https://github.com/thdihan/insight-forms",
+    image: insightForm,
+    alt: "Insight Form's builder on a laptop, with the finished form on a phone",
 };
 
 const projects: Project[] = [
     {
-        title: "Insight Form",
-        kind: "Form builder",
-        description:
-            "Clients build their own forms from sections and five field types, reorder fields by dragging, then share a link and collect responses. Built for production use with authentication, validation and a relational data model.",
-        technologies: "Next.js, React Hook Form, Prisma, PostgreSQL",
-        github: "https://github.com/thdihan/insight-forms",
-        image: insightForm,
-        imageAlt:
-            "An event registration form made with Insight Form, being filled in",
-    },
-    {
         title: "Health Connect",
         kind: "Telemedicine platform",
         description:
-            "Patients find a doctor by speciality and district, book an appointment, then consult over video and chat. Doctors write e-prescriptions from their own dashboard.",
+            "Patients find a doctor, book an appointment, then consult over video and chat. Doctors write e-prescriptions from their own dashboard.",
         technologies: "React, Node.js, Express, Prisma, PostgreSQL",
         github: "https://github.com/thdihan/health-connect-backend-nodejs",
         image: healthConnect,
-        imageAlt: "Health Connect's list of available doctors with filters",
+        alt: "Health Connect's doctor search on a tablet",
     },
     {
         title: "Kotha-Britto",
         kind: "Banglish language platform",
         description:
-            "Turns Banglish, Bangla typed in Roman letters, into Bangla script. People submit corrections, and retrieval-augmented generation gives the chatbot the right context.",
+            "Turns Banglish, Bangla typed in Roman letters, into Bangla script. Retrieval-augmented generation gives its chatbot the right context.",
         technologies: "Gemini, React, Redux Toolkit, Express, MongoDB",
         image: kothaBritto,
-        imageAlt:
-            "Kotha-Britto's table of Banglish sentences beside their Bangla versions",
+        alt: "Kotha-Britto's table of Banglish and Bangla sentences on a tablet",
     },
     {
         title: "PH Fitness Shop",
         kind: "E-commerce demo",
         description:
-            "A storefront with search, category filters, cart and checkout, plus an admin area for managing products and stock.",
+            "Search, category filters, cart and checkout, plus an admin area for products and stock.",
         technologies: "React, Redux Toolkit, Express, MongoDB",
         github: "https://github.com/thdihan/ph-fitness-shop",
+        image: fitnessShop,
+        alt: "PH Fitness Shop's product editor on a laptop",
     },
     {
         title: "Polashi",
         kind: "Multiplayer mobile game",
         description:
-            "A hidden-role card game about the Battle of Polashi. Players join from their own phones, and Firebase keeps every round and vote in sync.",
+            "A hidden-role card game about the Battle of Polashi, played together from separate phones.",
         technologies: "Flutter, Dart, Firebase",
         github: "https://github.com/thdihan/polashi_flutter_game",
+        image: cards,
+        alt: "Three playing cards titled Polashi in Bangla",
     },
     {
         title: "Portfolio Website Builder",
         kind: "Site builder",
         description:
-            "Lets people put together a portfolio site by dragging sections into place and choosing a theme.",
+            "Drag sections into place and choose a theme to put together a portfolio site.",
         technologies: "Next.js, TypeScript, Tailwind CSS",
+        image: blocks,
+        alt: "Blocks being arranged into a page layout",
     },
 ];
 
-const featured = projects.filter((project) => project.image);
-const others = projects.filter((project) => !project.image);
-
 const Details = ({ project }: { project: Project }) => (
     <>
-        <p className="text-[15px] text-dim">{project.kind}</p>
-        <h3 className="mt-1 font-display text-[24px] font-semibold leading-[1.25] tracking-[-0.02em]">
+        <p className="font-mono text-sm text-azure">{project.kind}</p>
+        <h3 className="mt-2 font-display text-[24px] font-semibold leading-[1.25] tracking-[-0.02em]">
             {project.title}
         </h3>
-        <p className="mt-3 max-w-[62ch] text-pretty leading-[1.65] text-soft">
+        <p className="mt-3 max-w-[56ch] text-pretty leading-[1.65] text-soft">
             {project.description}
         </p>
-        <p className="mt-4 text-[15px] leading-normal text-ink">
+        <p className="mt-4 text-[15px] leading-normal">
             {project.technologies}
         </p>
         {project.github && (
@@ -102,46 +106,58 @@ const Details = ({ project }: { project: Project }) => (
 );
 
 const Work = () => (
-    <Section
+    <section
         id="work"
-        title="Selected work"
-        intro="Web and mobile products I’ve built, alone and in teams. Screenshots show sample data."
+        className="gutter overflow-x-clip pt-[clamp(96px,12vw,176px)]"
     >
-        <div className="grid gap-x-8 gap-y-[clamp(48px,6vw,80px)] md:grid-cols-2">
-            {featured.map((project, index) => (
-                <article
-                    key={project.title}
-                    className={cn(
-                        "project reveal",
-                        index === 0 &&
-                            "md:col-span-2 md:grid md:grid-cols-[1.55fr_1fr] md:items-center md:gap-12"
-                    )}
-                >
-                    <div className="overflow-clip rounded-xl border border-edge/[.18]">
-                        <Image
-                            src={project.image!}
-                            alt={project.imageAlt ?? ""}
-                            sizes="(max-width: 768px) 100vw, 680px"
-                            className="aspect-[16/10] w-full object-cover object-left-top"
-                        />
+        <div className="mx-auto max-w-[1200px]">
+            <div className="grid items-center gap-x-8 gap-y-10 md:grid-cols-[1fr_1.45fr]">
+                <div className="reveal">
+                    <h2 className="font-display text-[clamp(52px,7.6vw,108px)] font-semibold leading-[.98] tracking-[-0.045em]">
+                        Selected work
+                    </h2>
+                    <div className="mt-10 max-md:hidden">
+                        <Details project={featured} />
                     </div>
-                    <div className={index === 0 ? "max-md:mt-6" : "mt-6"}>
-                        <Details project={project} />
-                    </div>
-                </article>
-            ))}
+                </div>
+                <div className="featured-render reveal md:-mr-[clamp(0px,6vw,96px)]">
+                    <Image
+                        src={featured.image}
+                        alt={featured.alt}
+                        sizes="(max-width: 768px) 110vw, 780px"
+                        className="w-full max-md:-mx-[6%] max-md:w-[112%] max-md:max-w-none"
+                    />
+                </div>
+                <div className="reveal md:hidden">
+                    <Details project={featured} />
+                </div>
+            </div>
+
+            <div className="mt-[clamp(56px,7vw,104px)] grid gap-6 md:grid-cols-6">
+                {projects.map((project, index) => (
+                    <article
+                        key={project.title}
+                        className={cn(
+                            "project reveal flex flex-col overflow-clip rounded-lg bg-[#0F1830]",
+                            index < 2 ? "md:col-span-3" : "md:col-span-2"
+                        )}
+                    >
+                        <div className="overflow-clip">
+                            <Image
+                                src={project.image}
+                                alt={project.alt}
+                                sizes="(max-width: 768px) 100vw, 590px"
+                                className="aspect-[16/11] w-full object-cover"
+                            />
+                        </div>
+                        <div className="p-[clamp(22px,2.4vw,32px)]">
+                            <Details project={project} />
+                        </div>
+                    </article>
+                ))}
+            </div>
         </div>
-        <div className="mt-[clamp(48px,6vw,80px)] grid gap-x-8 gap-y-10 md:grid-cols-3">
-            {others.map((project) => (
-                <article
-                    key={project.title}
-                    className="reveal border-t border-edge/[.16] pt-6"
-                >
-                    <Details project={project} />
-                </article>
-            ))}
-        </div>
-    </Section>
+    </section>
 );
 
 export default Work;

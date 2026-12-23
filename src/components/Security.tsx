@@ -85,10 +85,10 @@ const Security = () => {
     return (
         <Section
             id="security"
-            title="Security"
+            title="Security in practice"
             intro="I’m studying application security to write safer code. This is SQL injection, a common way logins are broken, next to the one-line fix."
         >
-            <div className="reveal flex flex-wrap overflow-hidden rounded-xl border border-edge/[.18] bg-[#0F1830]">
+            <div className="reveal flex flex-wrap overflow-hidden rounded-lg border border-edge/[.18] bg-[#0F1830]">
                 <div className="flex min-w-0 flex-[5_1_300px] flex-col justify-center gap-6 p-[clamp(22px,3vw,44px)]">
                     <div className="flex flex-col gap-2.5">
                         <label
