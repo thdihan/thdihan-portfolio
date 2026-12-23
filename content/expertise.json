@@ -1,0 +1,36 @@
+{
+  "areas": [
+    {
+      "title": "Web development",
+      "icon": "web",
+      "tools": "React, Next.js, Node.js",
+      "description": "Full-stack products from database schema to interface, with typed code, authentication and validation."
+    },
+    {
+      "title": "Mobile development",
+      "icon": "mobile",
+      "tools": "Flutter, Dart, Firebase",
+      "description": "Android apps with responsive layouts, REST APIs and real-time multiplayer."
+    },
+    {
+      "title": "Cyber security",
+      "icon": "security",
+      "tools": "Learning now",
+      "description": "Studying how applications are attacked, so the code I write is harder to break."
+    }
+  ],
+  "skills": [
+    {
+      "title": "Languages",
+      "items": "TypeScript, JavaScript, Python, Java, Dart, C, C++, C#, SQL, Bash"
+    },
+    {
+      "title": "Frameworks",
+      "items": "Express.js, Tailwind CSS, Material UI, Bootstrap, Redux"
+    },
+    {
+      "title": "Data and tools",
+      "items": "PostgreSQL, MySQL, MongoDB, Prisma, Mongoose, Docker, Git, Linux"
+    }
+  ]
+}

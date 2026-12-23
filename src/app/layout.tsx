@@ -2,12 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { spaceMono } from "@/fonts";
+import { site } from "@/lib/content";
 
-export const metadata: Metadata = {
-    title: "Tanvir Hossain Dihan, software engineer",
-    description:
-        "Software engineer building full-stack web and mobile products, with a growing focus on security.",
-};
+export const metadata: Metadata = site.search;
 
 export default function RootLayout({
     children,

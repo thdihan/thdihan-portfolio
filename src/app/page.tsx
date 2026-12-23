@@ -6,13 +6,18 @@ import Motion from "@/components/Motion";
 import Navbar from "@/components/Navbar";
 import Security from "@/components/Security";
 import Work from "@/components/Work";
+import { site } from "@/lib/content";
 
 export default function Home() {
     return (
         <>
             <Navbar />
             <main>
-                <Hero />
+                <Hero
+                    name={site.name}
+                    intro={site.intro}
+                    github={site.links.github}
+                />
                 <Expertise />
                 <Experience />
                 <Work />

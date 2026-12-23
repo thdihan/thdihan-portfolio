@@ -1,0 +1,14 @@
+{
+  "title": "Health Connect",
+  "position": 2,
+  "kind": "Telemedicine platform",
+  "description": "Patients find a doctor, book an appointment, then consult over video and chat. Doctors write e-prescriptions.",
+  "technologies": "React, Node.js, Express, Prisma, PostgreSQL",
+  "github": "https://github.com/thdihan/health-connect-backend-nodejs",
+  "thumbnail": {
+    "image": "/uploads/health-connect.webp",
+    "alt": "Thumbnail: Your doctor, online, with a booking phone and a stethoscope",
+    "headline": "Your doctor online",
+    "color": "teal"
+  }
+}

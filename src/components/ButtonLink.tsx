@@ -18,7 +18,7 @@ const ButtonLink = ({
     variant = "outline",
     children,
 }: ButtonLinkProps) => {
-    const external = href.startsWith("http");
+    const external = !href.startsWith("#");
 
     return (
         <a

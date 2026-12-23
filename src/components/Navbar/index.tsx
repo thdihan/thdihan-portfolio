@@ -1,4 +1,4 @@
-import { links } from "@/lib/links";
+import { cvLink } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 const items = [
@@ -42,14 +42,16 @@ const Navbar = () => (
                     </a>
                 ))}
             </nav>
-            <a
-                href={links.cv}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(linkStyle, "text-signal hover:text-ink")}
-            >
-                CV
-            </a>
+            {cvLink && (
+                <a
+                    href={cvLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(linkStyle, "text-signal hover:text-ink")}
+                >
+                    CV
+                </a>
+            )}
         </div>
     </header>
 );

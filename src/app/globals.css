@@ -80,6 +80,20 @@
         @apply px-[clamp(20px,4.5vw,64px)];
     }
 
+    /* A project thumbnail made from its headline and colour. */
+    .drawn-thumbnail {
+        container-type: inline-size;
+        display: flex;
+        align-items: center;
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        overflow: hidden;
+        padding-left: 5%;
+        background:
+            radial-gradient(circle at 78% 30%, var(--from), transparent 60%),
+            var(--to);
+    }
+
     /* Colour that is brightest in the middle, over faint vertical lines. */
     .textured-button {
         --line: rgb(45 181 138 / 0.12);
@@ -128,11 +142,11 @@
         scroll-behavior: smooth;
     }
 
-    .project img {
+    .project .thumbnail {
         transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .project:hover img {
+    .project:hover .thumbnail {
         transform: scale(1.05);
     }
 

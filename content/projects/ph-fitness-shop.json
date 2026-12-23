@@ -1,0 +1,14 @@
+{
+  "title": "PH Fitness Shop",
+  "position": 4,
+  "kind": "E-commerce demo",
+  "description": "Search, category filters, cart and checkout, plus an admin area for products and stock.",
+  "technologies": "React, Redux Toolkit, Express, MongoDB",
+  "github": "https://github.com/thdihan/ph-fitness-shop",
+  "thumbnail": {
+    "image": "/uploads/fitness-shop.webp",
+    "alt": "Thumbnail: Shop the gym, with a large dumbbell",
+    "headline": "Shop the gym",
+    "color": "yellow"
+  }
+}

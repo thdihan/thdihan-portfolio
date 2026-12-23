@@ -2,10 +2,11 @@
 import { useRef } from "react";
 import ButtonLink from "@/components/ButtonLink";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
-import { links } from "@/lib/links";
 import DotGrid from "./DotGrid";
 
-const Hero = () => {
+type HeroProps = { name: string; intro: string; github: string };
+
+const Hero = ({ name, intro, github }: HeroProps) => {
     const root = useRef<HTMLElement>(null);
 
     useGSAP(
@@ -32,14 +33,13 @@ const Hero = () => {
             <DotGrid />
             <div className="relative max-w-[900px] text-center">
                 <h1 className="text-balance text-[clamp(36px,5.6vw,68px)] font-bold leading-[1.1] tracking-[-0.03em]">
-                    Tanvir Hossain Dihan
+                    {name}
                 </h1>
                 <p
                     data-hero-item
                     className="mx-auto mt-6 max-w-[46ch] text-pretty text-[clamp(16px,1.4vw,20px)] leading-[1.6] text-soft"
                 >
-                    Software engineer building web and mobile products, and
-                    learning cyber security.
+                    {intro}
                 </p>
                 <div
                     data-hero-item
@@ -48,7 +48,7 @@ const Hero = () => {
                     <ButtonLink href="#work" variant="primary">
                         View work
                     </ButtonLink>
-                    <ButtonLink href={links.github}>GitHub</ButtonLink>
+                    <ButtonLink href={github}>GitHub</ButtonLink>
                 </div>
             </div>
         </section>

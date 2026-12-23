@@ -1,0 +1,13 @@
+{
+  "title": "Kotha-Britto",
+  "position": 3,
+  "kind": "Banglish language platform",
+  "description": "Turns Banglish, Bangla typed in Roman letters, into Bangla script, with a chatbot that uses retrieval for context.",
+  "technologies": "Gemini, React, Redux Toolkit, Express, MongoDB",
+  "thumbnail": {
+    "image": "/uploads/kotha-britto.webp",
+    "alt": "Thumbnail: Banglish to Bangla, with two speech bubbles",
+    "headline": "Banglish to Bangla",
+    "color": "orange"
+  }
+}
