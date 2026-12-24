@@ -316,11 +316,27 @@ content:
           - name: year
             label: Year
             type: string
-            required: true
+          - name: topics
+            label: Topics
+            type: string
+            list: true
+            description: Each topic becomes a filter button, for example NLP or Security.
+          - name: picture
+            label: Picture
+            type: select
+            options:
+              values:
+                - value: dialogue
+                  label: Conversation
+                - value: letters
+                  label: Letters
+                - value: lock
+                  label: Lock
+                - value: page
+                  label: Paper
           - name: authors
             label: Authors
             type: string
-            required: true
             description: Separate with commas.
           - name: supervisor
             label: Supervisor
@@ -328,7 +344,6 @@ content:
           - name: venue
             label: University or venue
             type: string
-            required: true
           - name: summary
             label: Summary
             type: text
@@ -355,6 +370,10 @@ content:
           - name: code
             label: Code link
             component: link
+          - name: pending
+            label: Details to be added
+            type: boolean
+            description: Turn off once the real details are in.
       - name: search
         label: Google and browser tab
         type: object

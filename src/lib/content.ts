@@ -141,6 +141,8 @@ const list = <T extends z.ZodType>(schema: T) =>
 /* Marks an entry whose details are still to be added. */
 const pending = z.preprocess(blankToMissing, z.boolean().default(false));
 
+export const workPictures = ["dialogue", "letters", "lock", "page"] as const;
+
 const researchSchema = z.object({
     position: text,
     focus: z.object({ title: text, text }),
@@ -162,14 +164,20 @@ const researchSchema = z.object({
         z.object({
             title: text,
             kind: text,
-            year: text,
-            authors: text,
+            year: optional(z.string()),
+            topics: list(text),
+            picture: z.preprocess(
+                blankToMissing,
+                z.enum(workPictures).default("page")
+            ),
+            authors: optional(z.string()),
             supervisor: optional(z.string()),
-            venue: text,
+            venue: optional(z.string()),
             summary: text,
             steps: list(z.object({ title: text, description: text })),
             paper: optional(url),
             code: optional(url),
+            pending,
         })
     ),
     search: z.object({ title: text, description: text }),
@@ -219,6 +227,7 @@ export const expertise = read("expertise.json", expertiseSchema);
 export const site = read("site.json", siteSchema);
 
 export const research = read("research.json", researchSchema);
+export type Work = (typeof research.works)[number];
 
 /* An uploaded CV wins over the link. */
 export const cvLink = site.links.cvFile ?? site.links.cv;

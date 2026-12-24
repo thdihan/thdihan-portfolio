@@ -22,6 +22,8 @@ const config: Config = {
             fontFamily: {
                 sans: ["var(--font-space-mono)", "monospace"],
                 mono: ["var(--font-space-mono)", "monospace"],
+                /* Buttons, labels and dates on the research profile. */
+                interface: ["var(--font-source-sans)", "sans-serif"],
             },
             colors: {
                 ground: "#0B0C14",
@@ -39,6 +41,7 @@ const config: Config = {
                     ink: "#16201C",
                     soft: "#52605A",
                     accent: "#0F6B50",
+                    deep: "#0A3F30",
                 },
                 border: "hsl(var(--border))",
                 input: "hsl(var(--input))",

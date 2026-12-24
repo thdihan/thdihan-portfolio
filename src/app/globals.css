@@ -139,7 +139,7 @@
 
 @layer components {
     .paper {
-        @apply min-h-screen bg-paper pb-16 text-lg leading-[1.6] text-paper-ink;
+        @apply min-h-screen bg-paper text-lg leading-[1.6] text-paper-ink;
         font-family: var(--font-stix), Georgia, serif;
     }
 

@@ -56,6 +56,8 @@
       "title": "A Framework for Multi-Turn Mental Health Dialogue Expansion and LLM-Based Evaluation",
       "kind": "Undergraduate thesis",
       "year": "2025",
+      "topics": ["NLP", "LLM"],
+      "picture": "dialogue",
       "authors": "Tanvir Hossain Dihan, Asif Abrar, Shajeed Hossain",
       "venue": "Islamic University of Technology",
       "summary": "Many mental health datasets pair one question with one answer, but real conversations unfold over many turns. This work expands single answers into full dialogues, fine-tunes a model on them, and tests it by having it talk with a simulated patient.",
@@ -78,6 +80,29 @@
         }
       ],
       "code": "https://github.com/thdihan/thesis-a-framework-for-multi-turn-mental-health-dialogue-expansion-and-llm-based-evaluation"
+    },
+    {
+      "title": "Kotha-Britto: a Banglish language platform",
+      "kind": "Project",
+      "topics": ["NLP", "LLM"],
+      "picture": "letters",
+      "summary": "Turns Banglish, Bangla typed in Roman letters, into Bangla script, with a chatbot that uses retrieval to find context before it answers."
+    },
+    {
+      "title": "Security research",
+      "kind": "Research",
+      "topics": ["Security"],
+      "picture": "lock",
+      "summary": "A space for your first work on security.",
+      "pending": true
+    },
+    {
+      "title": "Next publication",
+      "kind": "Paper",
+      "topics": ["NLP"],
+      "picture": "page",
+      "summary": "A space for your next paper on language and conversation.",
+      "pending": true
     }
   ],
   "search": {
