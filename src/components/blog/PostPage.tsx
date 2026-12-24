@@ -1,4 +1,5 @@
 import { ArrowLeft } from "lucide-react";
+import Image from "next/image";
 import { type Post, posts } from "@/lib/blog";
 import { site } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -46,7 +47,11 @@ const PostPage = ({ post }: { post: Post }) => {
             </a>
             <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_270px]">
                 <article className="paper-panel min-w-0 p-5 sm:p-10">
-                    <header className="border-b border-paper-line pb-8">
+                    <header
+                        className={cn(
+                            !post.thumbnail && "border-b border-paper-line pb-8"
+                        )}
+                    >
                         <PostMeta post={post} />
                         <h1 className="mt-4 text-pretty text-[clamp(27px,4vw,44px)] font-bold leading-[1.2] tracking-[-0.05em]">
                             {post.title}
@@ -76,6 +81,17 @@ const PostPage = ({ post }: { post: Post }) => {
                             </ul>
                         )}
                     </header>
+                    {post.thumbnail && (
+                        <Image
+                            src={post.thumbnail}
+                            alt={post.thumbnailAlt ?? ""}
+                            width={1280}
+                            height={720}
+                            priority
+                            sizes="(max-width: 1024px) 100vw, 740px"
+                            className="mt-8 aspect-video w-full rounded-sm object-cover"
+                        />
+                    )}
                     <Markdown>{post.body}</Markdown>
                 </article>
                 {post.headings.length > 1 && (

@@ -2,10 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import GithubSlugger from "github-slugger";
 import matter from "gray-matter";
-import type { Heading, Root } from "mdast";
+import type { Heading, Nodes, Root } from "mdast";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { toString } from "mdast-util-to-string";
 import { z } from "zod";
+import { upload } from "./content";
+import { shorten } from "./utils";
 
 /*
  * Reads the posts in content/blog/. Each one is a Markdown file, and its file
@@ -23,15 +25,21 @@ const wordsPerMinute = 200;
 const blankToMissing = (value: unknown) =>
     value === null || value === "" ? undefined : value;
 
+/* YAML reads 2026-12-24 as a date, and "2026-12-24" as text. */
+const date = z.preprocess(
+    (value) =>
+        value instanceof Date
+            ? value.toISOString().slice(0, 10)
+            : blankToMissing(value),
+    z.iso.date({ error: "must look like 2026-12-24" }).optional()
+);
+
 const detailsSchema = z.object({
     title: z.preprocess(blankToMissing, z.string().trim().optional()),
-    date: z.preprocess(
-        (value) =>
-            value instanceof Date
-                ? value.toISOString().slice(0, 10)
-                : blankToMissing(value),
-        z.iso.date({ error: "must look like 2026-12-24" }).optional()
-    ),
+    date,
+    updated: date,
+    thumbnail: z.preprocess(blankToMissing, upload.optional()),
+    thumbnailAlt: z.preprocess(blankToMissing, z.string().trim().optional()),
     summary: z.preprocess(blankToMissing, z.string().trim().optional()),
     topics: z.preprocess((value) => {
         if (typeof value === "string")
@@ -45,11 +53,13 @@ const detailsSchema = z.object({
     sample: z.preprocess((value) => value ?? false, z.boolean()),
 });
 
-/** Cuts long text at the end of a word. */
-const shorten = (text: string, limit: number) =>
-    text.length <= limit
-        ? text
-        : `${text.slice(0, text.lastIndexOf(" ", limit))}…`;
+/** The addresses of the pictures in a post. */
+const listPictures = (node: Nodes): string[] =>
+    node.type === "image"
+        ? [node.url]
+        : "children" in node
+          ? node.children.flatMap(listPictures)
+          : [];
 
 /** The headings for the contents list, with the same ids as on the page. */
 const listHeadings = (tree: Root) => {
@@ -102,6 +112,13 @@ const readPost = (file: string) => {
         tree = fromMarkdown(body);
     }
 
+    for (const picture of listPictures(tree))
+        if (
+            picture.startsWith("/") &&
+            !fs.existsSync(path.join(process.cwd(), "public", picture))
+        )
+            fail(`the picture ${picture} is not in public/`);
+
     const opening = tree.children.find(
         (node) => node.type === "paragraph" && toString(node).trim()
     );
@@ -122,6 +139,7 @@ const readPost = (file: string) => {
                 "needs a date, or a file name that starts with one, such as 2026-12-24-my-post.md"
             ),
         summary: summary ?? shorten(opening ? toString(opening) : "", 200),
+        words,
         minutes: Math.max(1, Math.round(words / wordsPerMinute)),
         headings: listHeadings(tree),
         body,

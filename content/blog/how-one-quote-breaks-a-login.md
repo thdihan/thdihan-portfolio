@@ -2,6 +2,8 @@
 title: How one quote breaks a login
 date: 2026-12-20
 summary: SQL injection turns a username box into a way into the database. Here is how it works, and the small change that stops it.
+thumbnail: /uploads/how-one-quote-breaks-a-login.webp
+thumbnailAlt: A login form with the text quote OR 1=1 typed as the username
 topics: [Security, Web]
 sample: true
 ---

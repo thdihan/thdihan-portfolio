@@ -1,14 +1,25 @@
 import { ArrowDown, UserRound } from "lucide-react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import Pending from "@/components/paper/Pending";
 import TopBar from "@/components/paper/TopBar";
 import WorkBrowser from "@/components/research/WorkBrowser";
 import { cvLink, research, site } from "@/lib/content";
+import StructuredData from "@/components/seo/StructuredData";
+import { researchPath } from "@/components/research/paths";
+import {
+    breadcrumbData,
+    drawnImage,
+    pageMetadata,
+    profileData,
+} from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = research.search;
+export const metadata = pageMetadata({
+    ...research.search,
+    path: researchPath,
+    image: drawnImage("research", research.search.title),
+});
 
 const { position, focus, profiles, topics, education, courses, works } =
     research;
@@ -174,6 +185,12 @@ const Profile = () => (
 export default function ResearchPage() {
     return (
         <>
+            <StructuredData
+                items={[
+                    profileData(researchPath, research.search.title),
+                    breadcrumbData({ name: "Research", path: researchPath }),
+                ]}
+            />
             <TopBar current="Research" />
             <main className="mx-auto grid max-w-[1360px] gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:py-6 print:!block">
                 {/* Scrolls with the page until its end shows, then stays. */}

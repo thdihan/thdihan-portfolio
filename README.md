@@ -45,11 +45,25 @@ title: My first post
 date: 2026-12-24
 summary: One or two sentences for the list of posts.
 topics: [Security, Web]
+thumbnail: /uploads/my-first-post.webp
+thumbnailAlt: What the picture shows
+updated: 2027-01-10 # after a real change
 draft: true # keeps the post off the site
 ---
 ```
 
 The file name becomes the address, so this post opens at `/blog/my-first-post`. Pictures go in `public/uploads/`, and are written as `![What it shows](/uploads/picture.webp)`.
+
+Thumbnails go in `public/uploads/` and look best at 1280 x 720.
+
+**Search engines**
+
+Titles, descriptions, preview pictures, the sitemap (`/sitemap.xml`) and the RSS feed (`/blog/feed.xml`) are made from the content. Two things are up to you:
+
+1. Set **Site address** in the "Name, contact and links" form to your real domain.
+2. After going live, add the site to [Google Search Console](https://search.google.com/search-console) and submit `sitemap.xml`.
+
+Sample posts, drafts and research works marked "Details to be added" stay out of search results.
 
 **If a change does not appear**
 
@@ -71,4 +85,5 @@ pnpm dev
 
 - `src/lib/content.ts` reads and checks the content files.
 - `src/lib/blog.ts` does the same for blog posts.
+- `src/lib/seo.ts` holds what search engines and social networks read.
 - `.pages.yml` defines the forms. Change both when you add a field.

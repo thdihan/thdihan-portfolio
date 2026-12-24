@@ -2,6 +2,8 @@
 title: How to write a post
 date: 2026-12-24
 summary: Everything a Markdown file can do on this blog, from headings and code to tables and pictures.
+thumbnail: /uploads/how-to-write-a-post.webp
+thumbnailAlt: A Markdown file turning into a finished blog page
 topics: [Guide]
 sample: true
 ---
@@ -18,10 +20,13 @@ title: My first post
 date: 2026-12-24
 summary: One or two sentences for the list of posts.
 topics: [Security, Web]
+thumbnail: /uploads/my-first-post.webp
 ---
 ```
 
 They are optional. Without them, the blog uses the first heading as the title and the first paragraph as the summary. The date can come from the file name, as in `2026-12-24-my-first-post.md`.
+
+The thumbnail is optional too. It looks best at 1280 x 720, and it also shows when someone shares the post.
 
 Add `draft: true` to keep a post off the site until it is ready.
 

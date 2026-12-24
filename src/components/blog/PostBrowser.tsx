@@ -1,12 +1,13 @@
 "use client";
 import { ArrowRight, Search } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import type { Post } from "@/lib/blog";
 import { cn } from "@/lib/utils";
 import { postPath } from "./paths";
 import PostMeta from "./PostMeta";
 
-export type PostSummary = Omit<Post, "body" | "headings" | "draft">;
+export type PostSummary = Omit<Post, "body" | "headings" | "draft" | "words">;
 
 type PostBrowserProps = {
     posts: PostSummary[];
@@ -97,42 +98,57 @@ const PostBrowser = ({ posts, title, intro }: PostBrowserProps) => {
                 </p>
                 {shown.length > 0 ? (
                     <ul className="grid gap-5">
-                        {shown.map((post) => (
+                        {shown.map((post, index) => (
                             <li key={post.slug} className="min-w-0">
-                                <article className="paper-panel group relative p-5 transition-colors duration-200 hover:border-paper-accent sm:p-7">
-                                    <PostMeta post={post} />
-                                    <h2 className="mt-3 text-pretty text-[clamp(20px,2.2vw,26px)] font-bold leading-[1.35] tracking-[-0.04em]">
-                                        <a
-                                            href={postPath(post.slug)}
-                                            className="after:absolute after:inset-0 group-hover:text-paper-accent"
-                                        >
-                                            {post.title}
-                                        </a>
-                                    </h2>
-                                    <p className="mt-3 max-w-[68ch] text-pretty font-reading text-lg leading-[1.6] text-paper-soft">
-                                        {post.summary}
-                                    </p>
-                                    <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-                                        <ul
-                                            aria-label="Topics"
-                                            className="flex flex-wrap gap-2 text-sm leading-7"
-                                        >
-                                            {post.topics.map((name) => (
-                                                <li
-                                                    key={name}
-                                                    className="rounded-sm bg-paper-tint px-2.5"
-                                                >
-                                                    {name}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                        <span
-                                            aria-hidden="true"
-                                            className="ml-auto inline-flex items-center gap-2 text-[15px] font-bold text-paper-accent"
-                                        >
-                                            Read post
-                                            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-                                        </span>
+                                <article className="paper-panel group relative flex flex-col transition-colors duration-200 hover:border-paper-accent md:flex-row-reverse md:items-start">
+                                    {post.thumbnail && (
+                                        <div className="overflow-hidden md:m-7 md:ml-0 md:w-[38%] md:shrink-0 md:rounded-sm">
+                                            <Image
+                                                src={post.thumbnail}
+                                                alt={post.thumbnailAlt ?? ""}
+                                                width={1280}
+                                                height={720}
+                                                sizes="(max-width: 768px) 100vw, 340px"
+                                                priority={index === 0}
+                                                className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                            />
+                                        </div>
+                                    )}
+                                    <div className="min-w-0 flex-1 p-5 sm:p-7">
+                                        <PostMeta post={post} />
+                                        <h2 className="mt-3 text-pretty text-[clamp(20px,2.2vw,26px)] font-bold leading-[1.35] tracking-[-0.04em]">
+                                            <a
+                                                href={postPath(post.slug)}
+                                                className="after:absolute after:inset-0 group-hover:text-paper-accent"
+                                            >
+                                                {post.title}
+                                            </a>
+                                        </h2>
+                                        <p className="mt-3 max-w-[68ch] text-pretty font-reading text-lg leading-[1.6] text-paper-soft">
+                                            {post.summary}
+                                        </p>
+                                        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                                            <ul
+                                                aria-label="Topics"
+                                                className="flex flex-wrap gap-2 text-sm leading-7"
+                                            >
+                                                {post.topics.map((name) => (
+                                                    <li
+                                                        key={name}
+                                                        className="rounded-sm bg-paper-tint px-2.5"
+                                                    >
+                                                        {name}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                            <span
+                                                aria-hidden="true"
+                                                className="ml-auto inline-flex items-center gap-2 text-[15px] font-bold text-paper-accent"
+                                            >
+                                                Read post
+                                                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+                                            </span>
+                                        </div>
                                     </div>
                                 </article>
                             </li>

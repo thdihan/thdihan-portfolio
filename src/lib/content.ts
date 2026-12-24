@@ -28,7 +28,7 @@ const url = z.preprocess(
             error: "must be a full link that starts with https://",
         })
 );
-const upload = z
+export const upload = z
     .string()
     .refine(
         (value) =>
@@ -116,7 +116,11 @@ const expertiseSchema = z.object({
 
 const siteSchema = z.object({
     name: text,
+    job: text,
+    /* Where the site lives, such as https://example.com. */
+    address: url.transform((value) => new URL(value).origin),
     home: z.object({
+        title: text,
         photo: optional(upload),
         description: text,
         portfolio: page,

@@ -5,8 +5,7 @@ import { spaceMono } from "@/fonts";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
-    title: site.name,
-    description: site.home.description,
+    metadataBase: new URL(site.address),
 };
 
 export default function RootLayout({

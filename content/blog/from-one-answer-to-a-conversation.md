@@ -2,6 +2,8 @@
 title: From one answer to a conversation
 date: 2026-12-15
 summary: Many mental health datasets hold one question and one answer. For my thesis, we turned them into full conversations with a language model.
+thumbnail: /uploads/from-one-answer-to-a-conversation.webp
+thumbnailAlt: One long chat message becoming a conversation of many short ones
 topics: [NLP, LLM]
 sample: true
 ---

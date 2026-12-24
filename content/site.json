@@ -1,7 +1,10 @@
 {
   "name": "Tanvir Hossain Dihan",
+  "job": "Software engineer",
+  "address": "https://thdihan.dev",
   "home": {
-    "description": "Portfolio, research, blog and CV of Tanvir Hossain Dihan.",
+    "title": "Tanvir Hossain Dihan, software engineer and researcher",
+    "description": "Software engineer in Bangladesh who builds web and mobile products and researches language models. See the portfolio, research, blog and CV.",
     "portfolio": "/portfolio",
     "research": "/research",
     "blog": "/blog"
@@ -24,7 +27,7 @@
     "cv": "https://drive.google.com/file/d/17UTM_5xRDpQb0R5WmTvsBFN14PYToABW/view?usp=drive_link"
   },
   "search": {
-    "title": "Tanvir Hossain Dihan, software engineer",
-    "description": "Software engineer building full-stack web and mobile products, with a growing focus on security."
+    "title": "Portfolio of Tanvir Hossain Dihan, software engineer",
+    "description": "Full-stack web and mobile projects by Tanvir Hossain Dihan, with experience, skills and a hands-on SQL injection demo."
   }
 }

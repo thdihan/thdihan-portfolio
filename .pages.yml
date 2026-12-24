@@ -54,11 +54,24 @@ content:
         label: Summary
         type: text
         description: One or two sentences for the list of posts. Uses the first paragraph if empty.
+      - name: thumbnail
+        label: Thumbnail
+        type: image
+        description: Best at 1280 x 720. Also shown when someone shares the post.
+        options: { media: images, maxsize: 4MB }
+      - name: thumbnailAlt
+        label: What the thumbnail shows
+        type: string
+        description: Read by screen readers and search engines.
       - name: topics
         label: Topics
         type: string
         list: true
         description: Each topic becomes a filter button, for example Security.
+      - name: updated
+        label: Updated on
+        type: date
+        description: Set this after a real change to an old post.
       - name: draft
         label: Draft
         type: boolean
@@ -496,11 +509,21 @@ content:
     format: json
     fields:
       - { name: name, label: Name, type: string, required: true }
+      - { name: job, label: Job title, type: string, required: true }
+      - name: address
+        label: Site address
+        component: link
+        required: true
+        description: Your domain, for example https://example.com. Google needs the exact address.
       - name: home
         label: Front page
         type: object
         required: true
         fields:
+          - name: title
+            label: Title for Google
+            type: string
+            required: true
           - name: photo
             label: Photo
             type: image
