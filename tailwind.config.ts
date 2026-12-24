@@ -31,6 +31,15 @@ const config: Config = {
                 soft: "#A9AFBD",
                 signal: "#2DB58A",
                 alert: "#FF8A8A",
+                /* The light research profile. */
+                paper: {
+                    DEFAULT: "#FFFFFF",
+                    tint: "#EDF5F1",
+                    line: "#CDD6D2",
+                    ink: "#16201C",
+                    soft: "#52605A",
+                    accent: "#0F6B50",
+                },
                 border: "hsl(var(--border))",
                 input: "hsl(var(--input))",
                 ring: "hsl(var(--ring))",

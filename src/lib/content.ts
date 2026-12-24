@@ -135,36 +135,43 @@ const siteSchema = z.object({
     search: z.object({ title: text, description: text }),
 });
 
+/* An empty list may be saved as null. */
+const list = <T extends z.ZodType>(schema: T) =>
+    z.preprocess((value) => value ?? [], z.array(schema));
+/* Marks an entry whose details are still to be added. */
+const pending = z.preprocess(blankToMissing, z.boolean().default(false));
+
 const researchSchema = z.object({
-    intro: z.object({ title: text, text }),
-    interests: z.array(text),
-    thesis: z.object({
-        title: text,
-        kind: text,
-        place: text,
-        authors: text,
-        supervisor: optional(z.string()),
-        summary: text,
-        code: optional(url),
-        paper: optional(url),
-    }),
-    steps: z.array(
-        z.object({ title: text, figure: text, unit: text, description: text })
+    position: text,
+    focus: z.object({ title: text, text }),
+    profiles: list(z.object({ title: text, link: url })),
+    topics: list(z.object({ title: text, description: text })),
+    education: list(
+        z.object({
+            title: text,
+            place: text,
+            period: text,
+            detail: optional(z.string()),
+            pending,
+        })
     ),
-    criteria: z.array(z.object({ title: text, description: text })),
-    publications: z.preprocess(
-        (value) => value ?? [],
-        z.array(
-            z.object({
-                title: text,
-                authors: text,
-                venue: text,
-                link: optional(url),
-            })
-        )
+    courses: list(
+        z.object({ title: text, detail: optional(z.string()), pending })
     ),
-    education: z.array(z.object({ title: text, place: text, period: text })),
-    contact: z.object({ title: text, text }),
+    works: list(
+        z.object({
+            title: text,
+            kind: text,
+            year: text,
+            authors: text,
+            supervisor: optional(z.string()),
+            venue: text,
+            summary: text,
+            steps: list(z.object({ title: text, description: text })),
+            paper: optional(url),
+            code: optional(url),
+        })
+    ),
     search: z.object({ title: text, description: text }),
 });
 

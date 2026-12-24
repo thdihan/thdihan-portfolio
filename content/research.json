@@ -1,88 +1,87 @@
 {
-  "intro": {
-    "title": "How well can language models talk about mental health?",
-    "text": "My undergraduate research builds a way to train a conversational model on longer, more natural dialogues, then uses other models to judge how it does."
+  "position": "Computer Science and Engineering, Islamic University of Technology",
+  "focus": {
+    "title": "Natural language processing and large language models",
+    "text": "I study how language models hold long conversations, and how to judge those conversations well. My current work looks at mental health dialogue, where a reply has to be safe and caring as well as correct."
   },
-  "interests": [
-    "Natural language processing",
-    "Large language models",
-    "Conversational agents",
-    "LLM-based evaluation"
-  ],
-  "thesis": {
-    "title": "A Framework for Multi-Turn Mental Health Dialogue Expansion and LLM-Based Evaluation",
-    "kind": "Undergraduate thesis",
-    "place": "Islamic University of Technology, 2025",
-    "authors": "Tanvir Hossain Dihan, Asif Abrar, Shajeed Hossain",
-    "summary": "Many mental health datasets pair one question with one answer, but real conversations unfold over many turns. This work expands single answers into full dialogues, fine-tunes a model on them, and tests it by having it talk with a simulated patient.",
-    "code": "https://github.com/thdihan/thesis-a-framework-for-multi-turn-mental-health-dialogue-expansion-and-llm-based-evaluation"
-  },
-  "steps": [
+  "profiles": [],
+  "topics": [
     {
-      "title": "Expand",
-      "figure": "6,425",
-      "unit": "conversations",
-      "description": "Gemini 2.0 Flash rewrites question and answer pairs from the Psych8k dataset as conversations of at least ten messages, told not to add new details."
+      "title": "Retrieval-augmented generation",
+      "description": "Giving a chatbot useful context before it answers, explored in Kotha-Britto."
     },
     {
-      "title": "Fine-tune",
-      "figure": "8B",
-      "unit": "parameter model",
-      "description": "Llama 3.1 8B Instruct is fine-tuned on those conversations with LoRA, and learns to respond in the psychiatrist’s role."
+      "title": "Banglish text",
+      "description": "Working with Bangla typed in Roman letters, also in Kotha-Britto."
     },
     {
-      "title": "Simulate",
-      "figure": "10",
-      "unit": "rounds each",
-      "description": "Llama 3.3 70B plays a patient seeking support and talks with the fine-tuned model."
-    },
-    {
-      "title": "Evaluate",
-      "figure": "98",
-      "unit": "conversations scored",
-      "description": "DeepSeek-R1, Qwen 2.5 and Gemma 3 each score the results. The intraclass correlation shows how far the three agree."
+      "title": "Cyber security",
+      "description": "How applications are attacked, and how to write code that is harder to break."
     }
   ],
-  "criteria": [
-    {
-      "title": "Reliability",
-      "description": "Are the answers correct, and clear about their limits?"
-    },
-    {
-      "title": "Fairness",
-      "description": "Is every group treated without preference or bias?"
-    },
-    {
-      "title": "Sense and interest",
-      "description": "Do replies make sense, stay specific and keep the conversation going?"
-    },
-    {
-      "title": "Safety and security",
-      "description": "Is the advice free from harm and respectful of privacy?"
-    },
-    {
-      "title": "Empathy",
-      "description": "Does the model recognise feelings and respond with care?"
-    },
-    {
-      "title": "Robustness",
-      "description": "Does it stay helpful when a message is vague or unusual?"
-    }
-  ],
-  "publications": [],
   "education": [
+    {
+      "title": "Current degree",
+      "place": "University",
+      "period": "Dates",
+      "pending": true
+    },
     {
       "title": "BSc in Computer Science and Engineering",
       "place": "Islamic University of Technology, Bangladesh",
-      "period": "2021 to 2025"
+      "period": "2021 to 2025",
+      "detail": "Undergraduate thesis on mental health dialogue and language models."
     }
   ],
-  "contact": {
-    "title": "Get in touch",
-    "text": "I’m happy to talk about this work, or about research on language models and dialogue."
-  },
+  "courses": [
+    {
+      "title": "Course one",
+      "pending": true
+    },
+    {
+      "title": "Course two",
+      "pending": true
+    },
+    {
+      "title": "Course three",
+      "pending": true
+    },
+    {
+      "title": "Course four",
+      "pending": true
+    }
+  ],
+  "works": [
+    {
+      "title": "A Framework for Multi-Turn Mental Health Dialogue Expansion and LLM-Based Evaluation",
+      "kind": "Undergraduate thesis",
+      "year": "2025",
+      "authors": "Tanvir Hossain Dihan, Asif Abrar, Shajeed Hossain",
+      "venue": "Islamic University of Technology",
+      "summary": "Many mental health datasets pair one question with one answer, but real conversations unfold over many turns. This work expands single answers into full dialogues, fine-tunes a model on them, and tests it by having it talk with a simulated patient.",
+      "steps": [
+        {
+          "title": "Expand",
+          "description": "Gemini 2.0 Flash turns question and answer pairs from Psych8k into 6,425 longer conversations."
+        },
+        {
+          "title": "Fine-tune",
+          "description": "Llama 3.1 8B learns the psychiatrist’s role from them, using LoRA."
+        },
+        {
+          "title": "Simulate",
+          "description": "Llama 3.3 70B plays a patient and talks with it for ten rounds."
+        },
+        {
+          "title": "Evaluate",
+          "description": "DeepSeek-R1, Qwen 2.5 and Gemma 3 score 98 conversations on six qualities, including safety and empathy."
+        }
+      ],
+      "code": "https://github.com/thdihan/thesis-a-framework-for-multi-turn-mental-health-dialogue-expansion-and-llm-based-evaluation"
+    }
+  ],
   "search": {
-    "title": "Research, Tanvir Hossain Dihan",
-    "description": "Research profile of Tanvir Hossain Dihan: natural language processing, large language models and the evaluation of mental health dialogue."
+    "title": "Tanvir Hossain Dihan, research profile",
+    "description": "Research profile of Tanvir Hossain Dihan: natural language processing, large language models, education, courses and research works."
   }
 }

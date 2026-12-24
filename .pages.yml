@@ -198,63 +198,27 @@ content:
     path: content/research.json
     format: json
     fields:
-      - name: intro
-        label: Introduction
+      - name: position
+        label: Field and university
+        type: string
+        required: true
+      - name: focus
+        label: Core research domain
         type: object
         required: true
         fields:
           - name: title
-            label: Heading
+            label: Domain
             type: string
             required: true
           - name: text
-            label: Text
+            label: Description
             type: text
             required: true
-      - name: interests
-        label: Research interests
-        type: string
-        list: true
-        required: true
-      - name: thesis
-        label: Thesis
+      - name: profiles
+        label: Academic profile links
         type: object
-        required: true
-        fields:
-          - name: title
-            label: Title
-            type: string
-            required: true
-          - name: kind
-            label: Type
-            type: string
-            required: true
-          - name: place
-            label: University and year
-            type: string
-            required: true
-          - name: authors
-            label: Authors
-            type: string
-            required: true
-            description: Separate with commas.
-          - name: supervisor
-            label: Supervisor
-            type: string
-          - name: summary
-            label: Summary
-            type: text
-            required: true
-          - name: code
-            label: Code link
-            component: link
-          - name: paper
-            label: Thesis link
-            component: link
-      - name: steps
-        label: Method steps
-        type: object
-        required: true
+        description: For example Google Scholar or ORCID.
         list:
           collapsible:
             collapsed: true
@@ -262,65 +226,32 @@ content:
         fields:
           - name: title
             label: Name
-            type: string
-            required: true
-          - name: figure
-            label: Number
-            type: string
-            required: true
-          - name: unit
-            label: What the number counts
-            type: string
-            required: true
-          - name: description
-            label: Description
-            type: text
-            required: true
-      - name: criteria
-        label: Scoring criteria
-        type: object
-        required: true
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{fields.title}"
-        fields:
-          - name: title
-            label: Name
-            type: string
-            required: true
-          - name: description
-            label: Description
-            type: text
-            required: true
-      - name: publications
-        label: Publications
-        type: object
-        description: The section appears once you add one.
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{fields.title}"
-        fields:
-          - name: title
-            label: Title
-            type: string
-            required: true
-          - name: authors
-            label: Authors
-            type: string
-            required: true
-          - name: venue
-            label: Venue and year
             type: string
             required: true
           - name: link
             label: Link
             component: link
+            required: true
+      - name: topics
+        label: Other topics explored
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - name: title
+            label: Topic
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
       - name: education
         label: Education
         type: object
-        required: true
+        description: Newest first.
         list:
           collapsible:
             collapsed: true
@@ -338,19 +269,92 @@ content:
             label: Dates
             type: string
             required: true
-      - name: contact
-        label: Contact section
+          - name: detail
+            label: Note
+            type: string
+          - name: pending
+            label: Details to be added
+            type: boolean
+            description: Turn off once the real details are in.
+      - name: courses
+        label: Key courses
         type: object
-        required: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
         fields:
           - name: title
-            label: Heading
+            label: Course
             type: string
             required: true
-          - name: text
-            label: Text
+          - name: detail
+            label: Note
+            type: string
+            description: For example the topics or grade.
+          - name: pending
+            label: Details to be added
+            type: boolean
+            description: Turn off once the real details are in.
+      - name: works
+        label: Research works
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: kind
+            label: Type
+            type: string
+            required: true
+            description: For example Thesis, Conference paper or Preprint.
+          - name: year
+            label: Year
+            type: string
+            required: true
+          - name: authors
+            label: Authors
+            type: string
+            required: true
+            description: Separate with commas.
+          - name: supervisor
+            label: Supervisor
+            type: string
+          - name: venue
+            label: University or venue
+            type: string
+            required: true
+          - name: summary
+            label: Summary
             type: text
             required: true
+          - name: steps
+            label: Method steps
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: title
+                label: Name
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+          - name: paper
+            label: Paper link
+            component: link
+          - name: code
+            label: Code link
+            component: link
       - name: search
         label: Google and browser tab
         type: object

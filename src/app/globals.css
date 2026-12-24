@@ -135,6 +135,27 @@
     }
 }
 
+/* ---------- Research profile ---------- */
+
+@layer components {
+    .paper {
+        @apply min-h-screen bg-paper pb-16 text-lg leading-[1.6] text-paper-ink;
+        font-family: var(--font-stix), Georgia, serif;
+    }
+
+    body:has(.paper) {
+        @apply bg-paper;
+    }
+
+    .paper-link {
+        @apply text-paper-accent underline decoration-1 underline-offset-4 hover:decoration-2;
+    }
+
+    .paper a:focus-visible {
+        outline-color: #0f6b50;
+    }
+}
+
 /* ---------- Motion that needs no JavaScript ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
