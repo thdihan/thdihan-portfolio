@@ -1,5 +1,10 @@
 {
   "name": "Tanvir Hossain Dihan",
+  "home": {
+    "photo": "/uploads/tanvir-hossain-dihan.webp",
+    "description": "Portfolio, research, blog and CV of Tanvir Hossain Dihan.",
+    "portfolio": "/portfolio"
+  },
   "intro": "Software engineer building web and mobile products, and learning cyber security.",
   "work": {
     "intro": "Web and mobile products I’ve built, alone and in teams."

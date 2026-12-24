@@ -14,14 +14,16 @@ All text, projects and links live in `content/`. Edit them with forms at [app.pa
 
 **Common changes**
 
-| To do this | Open |
-| --- | --- |
-| Add, edit or remove a project | Projects |
-| Change a job or degree | Experience and education |
-| Change skills | Expertise and skills |
-| Change your name, intro, contact text, links or CV | Name, contact and links |
+| To do this                                          | Open                     |
+| --------------------------------------------------- | ------------------------ |
+| Add, edit or remove a project                       | Projects                 |
+| Change a job or degree                              | Experience and education |
+| Change skills                                       | Expertise and skills     |
+| Change the front page photo or where its buttons go | Name, contact and links  |
+| Change your name, intro, contact text, links or CV  | Name, contact and links  |
 
 - **Thumbnails:** upload a 1280 x 720 picture, or leave it empty and set a headline and colour.
+- **Research Profile and Blog:** these buttons say "Soon" until you add their address.
 - **Order of projects:** set the position number. 1 comes first.
 - **CV:** upload a PDF or change the CV link. The PDF is used if both are set. Anyone can open it.
 
@@ -30,6 +32,11 @@ Saving on `main` commits the change and starts a deploy. It appears once the dep
 **If a change does not appear**
 
 Open the **Actions** tab on GitHub. A red run means the build stopped and the old version is still live. The log names the file and field to fix, for example `content/projects/polashi.json: "github" must be a full link that starts with https://`.
+
+## Pages
+
+- `/` is the front page: photo, name and buttons.
+- `/portfolio` is the professional portfolio.
 
 ## Work on the code
 

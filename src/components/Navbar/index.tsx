@@ -15,7 +15,7 @@ const linkStyle =
 const Navbar = () => (
     <header className="gutter z-20 border-b border-line bg-ground max-sm:absolute max-sm:inset-x-0 sm:sticky sm:top-0 sm:-mb-[69px] sm:h-[69px]">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-8 py-3">
-            <a href="#top" className={cn(linkStyle, "gap-3 text-ink")}>
+            <a href="/" className={cn(linkStyle, "gap-3 text-ink")}>
                 <span
                     aria-hidden="true"
                     className="grid size-8 place-items-center rounded-sm border border-signal bg-signal/15 text-xs text-signal"

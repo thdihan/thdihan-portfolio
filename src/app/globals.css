@@ -142,6 +142,14 @@
         scroll-behavior: smooth;
     }
 
+    .rise {
+        animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    .rise-late {
+        animation-delay: 0.15s;
+    }
+
     .project .thumbnail {
         transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -164,6 +172,13 @@
 
     .result {
         animation: line-in 0.35s ease-out;
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
     }
 }
 

@@ -4,7 +4,10 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { spaceMono } from "@/fonts";
 import { site } from "@/lib/content";
 
-export const metadata: Metadata = site.search;
+export const metadata: Metadata = {
+    title: site.name,
+    description: site.home.description,
+};
 
 export default function RootLayout({
     children,

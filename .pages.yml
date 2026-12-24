@@ -19,6 +19,11 @@ components:
     pattern:
       regex: '^https?://\S+$'
       message: Use a full link that starts with https://
+  page:
+    type: string
+    pattern:
+      regex: '^(/|https?://)\S*$'
+      message: Start with / or https://
 
 content:
   - name: projects
@@ -194,6 +199,33 @@ content:
     format: json
     fields:
       - { name: name, label: Name, type: string, required: true }
+      - name: home
+        label: Front page
+        type: object
+        required: true
+        fields:
+          - name: photo
+            label: Photo
+            type: image
+            required: true
+            description: An upright photo, at least 640 x 800. It is cropped to 4 by 5.
+            options: { media: images, maxsize: 4MB }
+          - name: portfolio
+            label: Professional Portfolio address
+            component: page
+            required: true
+          - name: research
+            label: Research Profile address
+            component: page
+            description: Shows "Soon" while empty.
+          - name: blog
+            label: Blog address
+            component: page
+            description: Shows "Soon" while empty.
+          - name: description
+            label: Description for Google
+            type: text
+            required: true
       - {
           name: intro,
           label: Introduction,

@@ -37,6 +37,14 @@ const upload = z
         { error: "points to a file that is not in public/" }
     );
 
+/* A page on this site, such as /portfolio, or a full link to another one. */
+const page = text.refine(
+    (value) =>
+        /^\/[\w/-]*$/.test(value) ||
+        (/^https?:\/\//.test(value) && URL.canParse(value)),
+    { error: "must start with / or https://" }
+);
+
 export const thumbnailColors = [
     "violet",
     "teal",
@@ -108,6 +116,13 @@ const expertiseSchema = z.object({
 
 const siteSchema = z.object({
     name: text,
+    home: z.object({
+        photo: upload,
+        description: text,
+        portfolio: page,
+        research: optional(page),
+        blog: optional(page),
+    }),
     intro: text,
     work: z.object({ intro: optional(z.string()) }),
     contact: z.object({ title: text, text }),
