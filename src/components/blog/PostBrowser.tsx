@@ -45,7 +45,7 @@ const PostBrowser = ({ posts, title, intro }: PostBrowserProps) => {
         <main className="mx-auto grid max-w-[1360px] items-start gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:py-6">
             <div className="paper-panel min-w-0 lg:sticky lg:top-6">
                 <div className="p-5 sm:p-6">
-                    <h1 className="text-4xl font-bold tracking-[-0.05em]">
+                    <h1 className="text-4xl font-mono font-bold tracking-[-0.05em]">
                         {title}
                     </h1>
                     <p className="mt-3 text-pretty text-[15px] leading-[1.7] text-paper-soft">
@@ -116,7 +116,7 @@ const PostBrowser = ({ posts, title, intro }: PostBrowserProps) => {
                                     )}
                                     <div className="min-w-0 flex-1 p-5 sm:p-7">
                                         <PostMeta post={post} />
-                                        <h2 className="mt-3 text-pretty text-[clamp(20px,2.2vw,26px)] font-bold leading-[1.35] tracking-[-0.04em]">
+                                        <h2 className="mt-3 text-balance text-[clamp(20px,2.2vw,26px)] font-bold leading-[1.35] tracking-[-0.02em]">
                                             <a
                                                 href={postPath(post.slug)}
                                                 className="after:absolute after:inset-0 group-hover:text-paper-accent"
@@ -124,7 +124,7 @@ const PostBrowser = ({ posts, title, intro }: PostBrowserProps) => {
                                                 {post.title}
                                             </a>
                                         </h2>
-                                        <p className="mt-3 max-w-[68ch] text-pretty font-reading text-lg leading-[1.6] text-paper-soft">
+                                        <p className="mt-3 max-w-[56ch] text-pretty text-lg leading-[1.6] text-paper-soft">
                                             {post.summary}
                                         </p>
                                         <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">

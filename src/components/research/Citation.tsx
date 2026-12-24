@@ -20,7 +20,7 @@ const Citation = ({ entry }: { entry: string }) => {
         <>
             <pre
                 tabIndex={0}
-                className="overflow-x-auto rounded-sm border border-paper-line bg-paper p-4 text-[13px] leading-[1.7]"
+                className="overflow-x-auto rounded-sm border border-paper-line bg-paper p-4 font-mono text-[13px] leading-[1.7]"
             >
                 {entry}
             </pre>

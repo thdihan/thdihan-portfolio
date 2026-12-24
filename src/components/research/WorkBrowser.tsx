@@ -50,7 +50,7 @@ const WorkBrowser = ({ works, owner }: WorkBrowserProps) => {
                 <div className="flex flex-wrap items-center justify-between gap-x-6 px-5 pt-5 sm:px-6">
                     <h2
                         id="works-title"
-                        className="text-2xl font-bold tracking-[-0.03em]"
+                        className="text-2xl font-mono font-bold tracking-[-0.03em]"
                     >
                         Research works
                     </h2>

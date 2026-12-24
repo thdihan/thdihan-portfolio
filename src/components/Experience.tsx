@@ -39,7 +39,7 @@ const Experience = () => (
                                 </p>
                             </div>
                             <div className="leading-[1.65] text-soft">
-                                <p className="max-w-[64ch] text-pretty">
+                                <p className="max-w-[56ch] text-pretty">
                                     {entry.description}
                                 </p>
                                 {entry.link && (

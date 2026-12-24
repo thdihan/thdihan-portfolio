@@ -11,7 +11,7 @@ type NavbarProps = {
 };
 
 const linkStyle =
-    "inline-flex min-h-11 items-center text-[13px] font-bold uppercase transition-colors duration-200";
+    "inline-flex min-h-11 items-center text-[13px] font-mono font-bold uppercase transition-colors duration-200";
 
 const Navbar = ({ items }: NavbarProps) => (
     <header className="gutter z-20 border-b border-line bg-ground max-sm:absolute max-sm:inset-x-0 sm:sticky sm:top-0 sm:-mb-[69px] sm:h-[69px]">

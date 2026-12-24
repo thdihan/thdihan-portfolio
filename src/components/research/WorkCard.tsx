@@ -9,7 +9,7 @@ type WorkCardProps = { work: Work; owner: string };
 const WorkCard = ({ work, owner }: WorkCardProps) => (
     <article className="paper-panel group relative p-5 transition-colors duration-200 hover:border-paper-accent sm:p-6">
         <WorkLabels work={work} />
-        <h3 className="mt-4 text-pretty text-xl font-bold leading-[1.4] tracking-[-0.03em]">
+        <h3 className="mt-4 text-balance text-xl font-bold leading-[1.4] tracking-[-0.02em]">
             <a
                 href={workPath(work.slug)}
                 className="after:absolute after:inset-0 group-hover:text-paper-accent"
@@ -27,7 +27,7 @@ const WorkCard = ({ work, owner }: WorkCardProps) => (
                 {work.venue && <p>{work.venue}</p>}
             </div>
         )}
-        <p className="mb-5 mt-3 max-w-[78ch] text-pretty text-[15px] leading-[1.7]">
+        <p className="mb-5 mt-3 max-w-[56ch] text-pretty text-[15px] leading-[1.7]">
             {work.summary}
         </p>
         <Tags label="Topics" names={work.topics} />

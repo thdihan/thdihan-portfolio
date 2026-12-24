@@ -37,7 +37,7 @@ const Destination = ({
     children,
 }: DestinationProps) => {
     const style = cn(
-        "flex min-h-14 items-center gap-3 rounded-sm border px-5 font-bold uppercase transition-colors duration-200",
+        "flex min-h-14 items-center gap-3 rounded-sm border px-5 font-mono font-bold uppercase transition-colors duration-200",
         styles[href ? look : "soon"],
         className
     );
@@ -100,7 +100,7 @@ const FrontPage = () => (
                 )}
             </div>
             <div className="flex h-full flex-col justify-between gap-8">
-                <h1 className="text-balance text-[clamp(34px,5vw,60px)] font-bold leading-[1.1] tracking-[-0.03em]">
+                <h1 className="text-balance text-[clamp(34px,5vw,60px)] font-mono font-bold leading-[1.1] tracking-[-0.03em]">
                     {site.name}
                 </h1>
                 <nav

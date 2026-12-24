@@ -26,7 +26,7 @@ const ButtonLink = ({
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
             className={cn(
-                "inline-flex min-h-12 items-center gap-3 rounded-sm border px-6 font-bold uppercase transition-colors duration-200",
+                "inline-flex min-h-12 items-center gap-3 rounded-sm border px-6 font-mono font-bold uppercase transition-colors duration-200",
                 variants[variant]
             )}
         >

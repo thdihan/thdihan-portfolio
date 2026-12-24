@@ -53,7 +53,7 @@ const PostPage = ({ post }: { post: Post }) => {
                         )}
                     >
                         <PostMeta post={post} />
-                        <h1 className="mt-4 text-pretty text-[clamp(27px,4vw,44px)] font-bold leading-[1.2] tracking-[-0.05em]">
+                        <h1 className="mt-4 text-balance text-[clamp(27px,4vw,44px)] font-mono font-bold leading-[1.2] tracking-[-0.05em]">
                             {post.title}
                         </h1>
                         <p className="mt-4 text-[15px]">

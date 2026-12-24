@@ -28,7 +28,9 @@ type PartProps = { title: string; children: ReactNode };
 
 const Part = ({ title, children }: PartProps) => (
     <section className="border-t border-paper-line p-5 sm:p-8">
-        <h2 className="mb-4 text-xl font-bold tracking-[-0.03em]">{title}</h2>
+        <h2 className="mb-4 text-xl font-mono font-bold tracking-[-0.03em]">
+            {title}
+        </h2>
         {children}
     </section>
 );
@@ -63,7 +65,7 @@ const WorkDetails = ({ work }: { work: Work }) => {
                 <article className="paper-panel min-w-0">
                     <header className="p-5 sm:p-8">
                         <WorkLabels work={work} />
-                        <h1 className="mt-5 text-pretty text-[clamp(24px,3.2vw,38px)] font-bold leading-[1.25] tracking-[-0.04em]">
+                        <h1 className="mt-5 text-balance text-[clamp(24px,3.2vw,38px)] font-mono font-bold leading-[1.25] tracking-[-0.04em]">
                             {work.title}
                         </h1>
                         {work.authors && (
@@ -79,7 +81,7 @@ const WorkDetails = ({ work }: { work: Work }) => {
                         </div>
                     </header>
                     <Part title="Overview">
-                        <p className="max-w-[72ch] text-pretty leading-[1.75]">
+                        <p className="max-w-[56ch] text-pretty leading-[1.75]">
                             {work.summary}
                         </p>
                     </Part>
@@ -100,7 +102,7 @@ const WorkDetails = ({ work }: { work: Work }) => {
                                         <h3 className="font-bold leading-9">
                                             {step.title}
                                         </h3>
-                                        <p className="max-w-[66ch] text-pretty text-[15px] leading-[1.7] text-paper-soft">
+                                        <p className="max-w-[56ch] text-pretty text-[15px] leading-[1.7] text-paper-soft">
                                             {step.description}
                                         </p>
                                     </li>
@@ -111,7 +113,7 @@ const WorkDetails = ({ work }: { work: Work }) => {
                     {work.sections.map((section) => (
                         <Part key={section.title} title={section.title}>
                             {section.text && (
-                                <p className="max-w-[72ch] whitespace-pre-line text-pretty leading-[1.75]">
+                                <p className="max-w-[56ch] whitespace-pre-line text-pretty leading-[1.75]">
                                     {section.text}
                                 </p>
                             )}

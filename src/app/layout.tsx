@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { spaceMono } from "@/fonts";
+import { spaceGrotesk, spaceMono } from "@/fonts";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -14,7 +14,11 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className={spaceMono.variable} suppressHydrationWarning>
+        <html
+            lang="en"
+            className={`${spaceGrotesk.variable} ${spaceMono.variable}`}
+            suppressHydrationWarning
+        >
             <body className="overflow-x-clip bg-ground font-sans text-ink">
                 {children}
                 <Sonner />

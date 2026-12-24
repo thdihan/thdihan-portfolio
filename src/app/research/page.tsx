@@ -73,7 +73,7 @@ const Profile = () => (
                         </div>
                     )}
                 </div>
-                <h1 className="min-w-0 text-[clamp(24px,6.6vw,30px)] font-bold leading-[1.15] tracking-[-0.04em]">
+                <h1 className="min-w-0 text-[clamp(24px,6.6vw,30px)] font-mono font-bold leading-[1.15] tracking-[-0.04em]">
                     {site.name}
                 </h1>
             </div>
@@ -88,7 +88,7 @@ const Profile = () => (
                             target="_blank"
                             rel="noopener noreferrer"
                             className={cn(
-                                "inline-flex min-h-11 items-center rounded-sm border px-4 text-sm font-bold uppercase transition-colors duration-150",
+                                "inline-flex min-h-11 items-center rounded-sm border px-4 text-sm font-mono font-bold uppercase transition-colors duration-150",
                                 link.look
                             )}
                         >
@@ -106,7 +106,7 @@ const Profile = () => (
             </a>
         </div>
         <Part title="Current research">
-            <p className="text-balance text-xl font-bold leading-[1.35] tracking-[-0.03em]">
+            <p className="text-balance text-xl font-bold leading-[1.35] tracking-[-0.02em]">
                 {focus.title}
             </p>
             <p className="mt-3 text-pretty text-[15px] leading-[1.65] text-paper-soft">

@@ -32,7 +32,7 @@ const Hero = ({ name, intro, github }: HeroProps) => {
         >
             <DotGrid />
             <div className="relative max-w-[900px] text-center">
-                <h1 className="text-balance text-[clamp(36px,5.6vw,68px)] font-bold leading-[1.1] tracking-[-0.03em]">
+                <h1 className="text-balance text-[clamp(36px,5.6vw,68px)] font-mono font-bold leading-[1.1] tracking-[-0.03em]">
                     {name}
                 </h1>
                 <p

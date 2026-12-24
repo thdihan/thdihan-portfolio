@@ -20,10 +20,8 @@ const config: Config = {
         },
         extend: {
             fontFamily: {
-                sans: ["var(--font-space-mono)", "monospace"],
+                sans: ["var(--font-space-grotesk)", "sans-serif"],
                 mono: ["var(--font-space-mono)", "monospace"],
-                /* Long text on the blog. */
-                reading: ["var(--font-reading)", "sans-serif"],
             },
             colors: {
                 ground: "#0B0C14",

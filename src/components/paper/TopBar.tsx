@@ -15,7 +15,7 @@ const TopBar = ({ current }: TopBarProps) => (
     <header className="border-b border-paper-line bg-paper-panel print:hidden">
         <nav
             aria-label="Site"
-            className="mx-auto flex min-h-[68px] max-w-[1360px] items-center gap-x-2.5 px-4 text-xs font-bold uppercase min-[360px]:gap-x-4 min-[360px]:text-[13px] min-[400px]:gap-x-5 sm:gap-x-7 sm:px-6 sm:text-sm"
+            className="mx-auto flex min-h-[68px] max-w-[1360px] items-center gap-x-2.5 px-4 text-xs font-mono font-bold uppercase min-[360px]:gap-x-4 min-[360px]:text-[13px] min-[400px]:gap-x-5 sm:gap-x-7 sm:px-6 sm:text-sm"
         >
             <a
                 href="/"
