@@ -2,8 +2,8 @@ import { ArrowDown, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import Pending from "@/components/research/Pending";
-import TopBar from "@/components/research/TopBar";
+import Pending from "@/components/paper/Pending";
+import TopBar from "@/components/paper/TopBar";
 import WorkBrowser from "@/components/research/WorkBrowser";
 import { cvLink, research, site } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -174,7 +174,7 @@ const Profile = () => (
 export default function ResearchPage() {
     return (
         <>
-            <TopBar />
+            <TopBar current="Research" />
             <main className="mx-auto grid max-w-[1360px] gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:py-6 print:!block">
                 {/* Scrolls with the page until its end shows, then stays. */}
                 <div className="paper-panel lg:sticky lg:bottom-6 lg:self-end">

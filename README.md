@@ -16,6 +16,7 @@ All text, projects and links live in `content/`. Edit them with forms at [app.pa
 
 | To do this                                          | Open                     |
 | --------------------------------------------------- | ------------------------ |
+| Write or edit a blog post                           | Blog posts               |
 | Add, edit or remove a project                       | Projects                 |
 | Change a job or degree                              | Experience and education |
 | Change skills                                       | Expertise and skills     |
@@ -24,11 +25,31 @@ All text, projects and links live in `content/`. Edit them with forms at [app.pa
 | Change your name, intro, contact text, links or CV  | Name, contact and links  |
 
 - **Thumbnails:** upload a 1280 x 720 picture, or leave it empty and set a headline and colour.
-- **Blog:** this button says "Soon" until you add its address.
 - **Order of projects:** set the position number. 1 comes first.
 - **CV:** upload a PDF or change the CV link. The PDF is used if both are set. Anyone can open it.
 
 Saving on `main` commits the change and starts a deploy. It appears once the deploy finishes.
+
+**Add a blog post from a Markdown file**
+
+Put the `.md` file in `content/blog/`. That is all it needs, as long as:
+
+- its first line is a title, such as `# My first post`
+- its name starts with the date, such as `2026-12-24-my-first-post.md`
+
+You can put these details at the top of the file instead. All of them are optional:
+
+```yaml
+---
+title: My first post
+date: 2026-12-24
+summary: One or two sentences for the list of posts.
+topics: [Security, Web]
+draft: true # keeps the post off the site
+---
+```
+
+The file name becomes the address, so this post opens at `/blog/my-first-post`. Pictures go in `public/uploads/`, and are written as `![What it shows](/uploads/picture.webp)`.
 
 **If a change does not appear**
 
@@ -39,6 +60,7 @@ Open the **Actions** tab on GitHub. A red run means the build stopped and the ol
 - `/` is the front page: photo, name and buttons.
 - `/portfolio` is the professional portfolio.
 - `/research` is the research profile. Each research work has its own page below it.
+- `/blog` is the blog. Each post has its own page below it.
 
 ## Work on the code
 
@@ -48,4 +70,5 @@ pnpm dev
 ```
 
 - `src/lib/content.ts` reads and checks the content files.
+- `src/lib/blog.ts` does the same for blog posts.
 - `.pages.yml` defines the forms. Change both when you add a field.

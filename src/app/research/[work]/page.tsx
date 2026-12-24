@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import TopBar from "@/components/research/TopBar";
+import TopBar from "@/components/paper/TopBar";
 import WorkDetails from "@/components/research/WorkDetails";
 import { research, site } from "@/lib/content";
 
@@ -29,7 +29,7 @@ export default function WorkPage({ params }: WorkPageProps) {
     if (!work) notFound();
     return (
         <>
-            <TopBar />
+            <TopBar current="Research" />
             <WorkDetails work={work} />
         </>
     );

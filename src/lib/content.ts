@@ -123,6 +123,7 @@ const siteSchema = z.object({
         research: optional(page),
         blog: optional(page),
     }),
+    blog: z.object({ title: text, intro: text }),
     intro: text,
     work: z.object({ intro: optional(z.string()) }),
     contact: z.object({ title: text, text }),

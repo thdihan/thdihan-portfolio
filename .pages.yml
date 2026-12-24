@@ -1,4 +1,5 @@
-# Forms for https://app.pagescms.org. Rules here should match src/lib/content.ts.
+# Forms for https://app.pagescms.org. Rules here should match src/lib/content.ts
+# and, for blog posts, src/lib/blog.ts.
 media:
   - name: images
     label: Images
@@ -26,6 +27,52 @@ components:
       message: Start with / or https://
 
 content:
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: content/blog
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    subfolders: false
+    view:
+      primary: title
+      fields: [title, date, draft]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: summary
+        label: Summary
+        type: text
+        description: One or two sentences for the list of posts. Uses the first paragraph if empty.
+      - name: topics
+        label: Topics
+        type: string
+        list: true
+        description: Each topic becomes a filter button, for example Security.
+      - name: draft
+        label: Draft
+        type: boolean
+        description: Turn on to keep the post off the site.
+      - name: sample
+        label: Sample post
+        type: boolean
+        description: Marks the post as a sample and hides it from Google.
+      - name: body
+        label: Text
+        type: code
+        description: Written in Markdown.
+        options:
+          format: markdown
   - name: projects
     label: Projects
     type: collection
@@ -475,6 +522,13 @@ content:
             label: Description for Google
             type: text
             required: true
+      - name: blog
+        label: Blog page
+        type: object
+        required: true
+        fields:
+          - { name: title, label: Heading, type: string, required: true }
+          - { name: intro, label: Introduction, type: text, required: true }
       - {
           name: intro,
           label: Introduction,

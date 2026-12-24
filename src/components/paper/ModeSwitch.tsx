@@ -2,7 +2,7 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
-/** Switches the research profile between light and dark. */
+/** Switches between light and dark. */
 const ModeSwitch = () => {
     const [dark, setDark] = useState(false);
 
@@ -15,7 +15,7 @@ const ModeSwitch = () => {
         document.documentElement.dataset.mode = mode;
         setDark(!dark);
         try {
-            localStorage.setItem("research-mode", mode);
+            localStorage.setItem("color-mode", mode);
         } catch {
             /* Storage can be blocked. The switch still works for this visit. */
         }

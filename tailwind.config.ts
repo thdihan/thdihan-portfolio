@@ -22,6 +22,8 @@ const config: Config = {
             fontFamily: {
                 sans: ["var(--font-space-mono)", "monospace"],
                 mono: ["var(--font-space-mono)", "monospace"],
+                /* Long text on the blog. */
+                reading: ["var(--font-reading)", "sans-serif"],
             },
             colors: {
                 ground: "#0B0C14",
@@ -31,7 +33,7 @@ const config: Config = {
                 soft: "#A9AFBD",
                 signal: "#2DB58A",
                 alert: "#FF8A8A",
-                /* The research profile. Its light and dark values are in
+                /* The research profile and the blog. Their light and dark values are in
                    globals.css. */
                 paper: {
                     DEFAULT: "rgb(var(--paper) / <alpha-value>)",

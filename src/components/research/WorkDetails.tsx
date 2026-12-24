@@ -4,7 +4,7 @@ import { research, site, type Work } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import Citation from "./Citation";
 import { researchPath, workPath } from "./paths";
-import Pending from "./Pending";
+import Pending from "@/components/paper/Pending";
 import { Authors, Tags, WorkLabels, WorkLinks } from "./WorkParts";
 
 /** A BibTeX entry, once the authors and the year are known. */

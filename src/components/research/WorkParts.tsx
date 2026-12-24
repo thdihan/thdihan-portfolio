@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import type { Work } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import Pending from "./Pending";
+import Pending from "@/components/paper/Pending";
 
 const kindColors: Record<Work["kind"], string> = {
     "Undergrad thesis": "bg-[#0F6B50]",
