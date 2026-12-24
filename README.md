@@ -19,11 +19,12 @@ All text, projects and links live in `content/`. Edit them with forms at [app.pa
 | Add, edit or remove a project                       | Projects                 |
 | Change a job or degree                              | Experience and education |
 | Change skills                                       | Expertise and skills     |
+| Change the thesis, or add a publication             | Research profile         |
 | Change the front page photo or where its buttons go | Name, contact and links  |
 | Change your name, intro, contact text, links or CV  | Name, contact and links  |
 
 - **Thumbnails:** upload a 1280 x 720 picture, or leave it empty and set a headline and colour.
-- **Research Profile and Blog:** these buttons say "Soon" until you add their address.
+- **Blog:** this button says "Soon" until you add its address.
 - **Order of projects:** set the position number. 1 comes first.
 - **CV:** upload a PDF or change the CV link. The PDF is used if both are set. Anyone can open it.
 
@@ -37,6 +38,7 @@ Open the **Actions** tab on GitHub. A red run means the build stopped and the ol
 
 - `/` is the front page: photo, name and buttons.
 - `/portfolio` is the professional portfolio.
+- `/research` is the research profile.
 
 ## Work on the code
 

@@ -1,18 +1,19 @@
 import { cvLink } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-const items = [
-    { label: "Expertise", href: "#expertise" },
-    { label: "Experience", href: "#experience" },
-    { label: "Work", href: "#work" },
-    { label: "Security", href: "#security" },
-    { label: "Contact", href: "#contact", wideOnly: true },
-];
+type NavbarProps = {
+    items: {
+        label: string;
+        href: string;
+        /** Left out on phones, where space is short. */
+        wideOnly?: boolean;
+    }[];
+};
 
 const linkStyle =
     "inline-flex min-h-11 items-center text-[13px] font-bold uppercase transition-colors duration-200";
 
-const Navbar = () => (
+const Navbar = ({ items }: NavbarProps) => (
     <header className="gutter z-20 border-b border-line bg-ground max-sm:absolute max-sm:inset-x-0 sm:sticky sm:top-0 sm:-mb-[69px] sm:h-[69px]">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-8 py-3">
             <a href="/" className={cn(linkStyle, "gap-3 text-ink")}>

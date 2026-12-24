@@ -135,6 +135,39 @@ const siteSchema = z.object({
     search: z.object({ title: text, description: text }),
 });
 
+const researchSchema = z.object({
+    intro: z.object({ title: text, text }),
+    interests: z.array(text),
+    thesis: z.object({
+        title: text,
+        kind: text,
+        place: text,
+        authors: text,
+        supervisor: optional(z.string()),
+        summary: text,
+        code: optional(url),
+        paper: optional(url),
+    }),
+    steps: z.array(
+        z.object({ title: text, figure: text, unit: text, description: text })
+    ),
+    criteria: z.array(z.object({ title: text, description: text })),
+    publications: z.preprocess(
+        (value) => value ?? [],
+        z.array(
+            z.object({
+                title: text,
+                authors: text,
+                venue: text,
+                link: optional(url),
+            })
+        )
+    ),
+    education: z.array(z.object({ title: text, place: text, period: text })),
+    contact: z.object({ title: text, text }),
+    search: z.object({ title: text, description: text }),
+});
+
 const read = <T extends z.ZodType>(file: string, schema: T): z.output<T> => {
     const name = `content/${file}`;
     let data: unknown;
@@ -177,6 +210,8 @@ export const { entries: experience } = read(
 export const expertise = read("expertise.json", expertiseSchema);
 
 export const site = read("site.json", siteSchema);
+
+export const research = read("research.json", researchSchema);
 
 /* An uploaded CV wins over the link. */
 export const cvLink = site.links.cvFile ?? site.links.cv;

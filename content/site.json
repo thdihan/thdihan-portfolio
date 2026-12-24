@@ -2,7 +2,8 @@
   "name": "Tanvir Hossain Dihan",
   "home": {
     "description": "Portfolio, research, blog and CV of Tanvir Hossain Dihan.",
-    "portfolio": "/portfolio"
+    "portfolio": "/portfolio",
+    "research": "/research"
   },
   "intro": "Software engineer building web and mobile products, and learning cyber security.",
   "work": {

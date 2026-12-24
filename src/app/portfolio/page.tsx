@@ -9,12 +9,20 @@ import Security from "@/components/Security";
 import Work from "@/components/Work";
 import { site } from "@/lib/content";
 
+const sections = [
+    { label: "Expertise", href: "#expertise" },
+    { label: "Experience", href: "#experience" },
+    { label: "Work", href: "#work" },
+    { label: "Security", href: "#security" },
+    { label: "Contact", href: "#contact", wideOnly: true },
+];
+
 export const metadata: Metadata = site.search;
 
 export default function PortfolioPage() {
     return (
         <>
-            <Navbar />
+            <Navbar items={sections} />
             <main>
                 <Hero
                     name={site.name}

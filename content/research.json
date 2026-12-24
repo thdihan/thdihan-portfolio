@@ -1,0 +1,88 @@
+{
+  "intro": {
+    "title": "How well can language models talk about mental health?",
+    "text": "My undergraduate research builds a way to train a conversational model on longer, more natural dialogues, then uses other models to judge how it does."
+  },
+  "interests": [
+    "Natural language processing",
+    "Large language models",
+    "Conversational agents",
+    "LLM-based evaluation"
+  ],
+  "thesis": {
+    "title": "A Framework for Multi-Turn Mental Health Dialogue Expansion and LLM-Based Evaluation",
+    "kind": "Undergraduate thesis",
+    "place": "Islamic University of Technology, 2025",
+    "authors": "Tanvir Hossain Dihan, Asif Abrar, Shajeed Hossain",
+    "summary": "Many mental health datasets pair one question with one answer, but real conversations unfold over many turns. This work expands single answers into full dialogues, fine-tunes a model on them, and tests it by having it talk with a simulated patient.",
+    "code": "https://github.com/thdihan/thesis-a-framework-for-multi-turn-mental-health-dialogue-expansion-and-llm-based-evaluation"
+  },
+  "steps": [
+    {
+      "title": "Expand",
+      "figure": "6,425",
+      "unit": "conversations",
+      "description": "Gemini 2.0 Flash rewrites question and answer pairs from the Psych8k dataset as conversations of at least ten messages, told not to add new details."
+    },
+    {
+      "title": "Fine-tune",
+      "figure": "8B",
+      "unit": "parameter model",
+      "description": "Llama 3.1 8B Instruct is fine-tuned on those conversations with LoRA, and learns to respond in the psychiatrist’s role."
+    },
+    {
+      "title": "Simulate",
+      "figure": "10",
+      "unit": "rounds each",
+      "description": "Llama 3.3 70B plays a patient seeking support and talks with the fine-tuned model."
+    },
+    {
+      "title": "Evaluate",
+      "figure": "98",
+      "unit": "conversations scored",
+      "description": "DeepSeek-R1, Qwen 2.5 and Gemma 3 each score the results. The intraclass correlation shows how far the three agree."
+    }
+  ],
+  "criteria": [
+    {
+      "title": "Reliability",
+      "description": "Are the answers correct, and clear about their limits?"
+    },
+    {
+      "title": "Fairness",
+      "description": "Is every group treated without preference or bias?"
+    },
+    {
+      "title": "Sense and interest",
+      "description": "Do replies make sense, stay specific and keep the conversation going?"
+    },
+    {
+      "title": "Safety and security",
+      "description": "Is the advice free from harm and respectful of privacy?"
+    },
+    {
+      "title": "Empathy",
+      "description": "Does the model recognise feelings and respond with care?"
+    },
+    {
+      "title": "Robustness",
+      "description": "Does it stay helpful when a message is vague or unusual?"
+    }
+  ],
+  "publications": [],
+  "education": [
+    {
+      "title": "BSc in Computer Science and Engineering",
+      "place": "Islamic University of Technology, Bangladesh",
+      "period": "2021 to 2025"
+    }
+  ],
+  "contact": {
+    "title": "Get in touch",
+    "text": "I’m happy to talk about this work, or about research on language models and dialogue."
+  },
+  "search": {
+    "title": "Research, Tanvir Hossain Dihan",
+    "description": "Research profile of Tanvir Hossain Dihan: natural language processing, large language models and the evaluation of mental health dialogue."
+  }
+}

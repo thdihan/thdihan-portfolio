@@ -192,6 +192,179 @@ content:
               description: Separate with commas.,
             }
 
+  - name: research
+    label: Research profile
+    type: file
+    path: content/research.json
+    format: json
+    fields:
+      - name: intro
+        label: Introduction
+        type: object
+        required: true
+        fields:
+          - name: title
+            label: Heading
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+      - name: interests
+        label: Research interests
+        type: string
+        list: true
+        required: true
+      - name: thesis
+        label: Thesis
+        type: object
+        required: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: kind
+            label: Type
+            type: string
+            required: true
+          - name: place
+            label: University and year
+            type: string
+            required: true
+          - name: authors
+            label: Authors
+            type: string
+            required: true
+            description: Separate with commas.
+          - name: supervisor
+            label: Supervisor
+            type: string
+          - name: summary
+            label: Summary
+            type: text
+            required: true
+          - name: code
+            label: Code link
+            component: link
+          - name: paper
+            label: Thesis link
+            component: link
+      - name: steps
+        label: Method steps
+        type: object
+        required: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - name: title
+            label: Name
+            type: string
+            required: true
+          - name: figure
+            label: Number
+            type: string
+            required: true
+          - name: unit
+            label: What the number counts
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+      - name: criteria
+        label: Scoring criteria
+        type: object
+        required: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - name: title
+            label: Name
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+      - name: publications
+        label: Publications
+        type: object
+        description: The section appears once you add one.
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: authors
+            label: Authors
+            type: string
+            required: true
+          - name: venue
+            label: Venue and year
+            type: string
+            required: true
+          - name: link
+            label: Link
+            component: link
+      - name: education
+        label: Education
+        type: object
+        required: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - name: title
+            label: Degree
+            type: string
+            required: true
+          - name: place
+            label: University
+            type: string
+            required: true
+          - name: period
+            label: Dates
+            type: string
+            required: true
+      - name: contact
+        label: Contact section
+        type: object
+        required: true
+        fields:
+          - name: title
+            label: Heading
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+      - name: search
+        label: Google and browser tab
+        type: object
+        required: true
+        fields:
+          - name: title
+            label: Page title
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+
   - name: site
     label: Name, contact and links
     type: file
