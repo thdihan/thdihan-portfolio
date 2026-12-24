@@ -1,18 +1,14 @@
-import { Source_Sans_3, STIX_Two_Text } from "next/font/google";
+/* Light unless the visitor chose dark before. Runs first, so that the page
+   never flashes in the wrong colours. */
+const restoreMode = `try{if(localStorage.getItem("research-mode")==="dark")document.documentElement.dataset.mode="dark"}catch{}`;
 
-const stix = STIX_Two_Text({ subsets: ["latin"], variable: "--font-stix" });
-const sourceSans = Source_Sans_3({
-    subsets: ["latin"],
-    variable: "--font-source-sans",
-});
-
-/** A light, print-friendly look, unlike the dark pages. */
 export default function ResearchLayout({
     children,
 }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <div className={`paper ${stix.variable} ${sourceSans.variable}`}>
-            {children}
-        </div>
+        <>
+            <script dangerouslySetInnerHTML={{ __html: restoreMode }} />
+            <div className="paper">{children}</div>
+        </>
     );
 }

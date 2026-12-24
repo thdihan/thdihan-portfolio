@@ -141,6 +141,20 @@ const list = <T extends z.ZodType>(schema: T) =>
 /* Marks an entry whose details are still to be added. */
 const pending = z.preprocess(blankToMissing, z.boolean().default(false));
 
+export const workKinds = [
+    "Undergrad thesis",
+    "Post-grad thesis",
+    "Paper",
+    "Project",
+] as const;
+export const workLinks = [
+    "Paper",
+    "Code",
+    "Slides",
+    "Dataset",
+    "Video",
+    "Demo",
+] as const;
 export const workPictures = ["dialogue", "letters", "lock", "page"] as const;
 
 const researchSchema = z.object({
@@ -163,7 +177,7 @@ const researchSchema = z.object({
     works: list(
         z.object({
             title: text,
-            kind: text,
+            kind: z.enum(workKinds),
             year: optional(z.string()),
             topics: list(text),
             picture: z.preprocess(
@@ -175,8 +189,9 @@ const researchSchema = z.object({
             venue: optional(z.string()),
             summary: text,
             steps: list(z.object({ title: text, description: text })),
-            paper: optional(url),
-            code: optional(url),
+            links: list(
+                z.object({ title: z.enum(workLinks), link: optional(url) })
+            ),
             pending,
         })
     ),

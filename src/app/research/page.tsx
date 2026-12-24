@@ -1,7 +1,8 @@
-import { UserRound } from "lucide-react";
+import { ArrowDown, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import FocusPicture from "@/components/research/FocusPicture";
+import type { ReactNode } from "react";
+import ModeSwitch from "@/components/research/ModeSwitch";
 import Pending from "@/components/research/Pending";
 import WorkBrowser from "@/components/research/WorkBrowser";
 import { cvLink, research, site } from "@/lib/content";
@@ -13,238 +14,213 @@ const { position, focus, profiles, topics, education, courses, works } =
     research;
 
 const links = [
-    ...(cvLink ? [{ label: "CV", href: cvLink }] : []),
-    ...profiles.map(({ title, link }) => ({ label: title, href: link })),
-    { label: "LinkedIn", href: site.links.linkedin },
-    { label: "GitHub", href: site.links.github },
+    ...(cvLink ? [{ label: "CV", href: cvLink, look: "textured-button" }] : []),
+    {
+        label: "LinkedIn",
+        href: site.links.linkedin,
+        look: "textured-button textured-button-blue",
+    },
+    ...[{ title: "GitHub", link: site.links.github }, ...profiles].map(
+        ({ title, link }) => ({
+            label: title,
+            href: link,
+            look: "border-paper-line text-paper-ink hover:border-paper-accent",
+        })
+    ),
 ];
 
-const sections = [
-    { label: "Current research", href: "#focus" },
-    { label: "Education", href: "#education" },
-    { label: "Key courses", href: "#courses" },
-    { label: "Research works", href: "#works" },
-];
+const navLink =
+    "inline-flex min-h-11 items-center text-paper-soft transition-colors duration-150 hover:text-paper-ink";
 
-const gutter = "px-[clamp(20px,4.5vw,72px)]";
-const headingStyle = "text-3xl font-semibold leading-tight tracking-[-0.01em]";
-const panelLink =
-    "inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:!outline-white";
-
-/** The name, photo and links. It stays in view on wide screens. */
-const Profile = () => (
-    <header
-        className={cn(
-            "bg-paper-deep py-6 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto lg:px-9 lg:py-8",
-            gutter
-        )}
-    >
+const TopBar = () => (
+    <header className="border-b border-paper-line bg-paper-panel print:hidden">
         <nav
             aria-label="Site"
-            className="flex gap-6 font-interface text-base text-white/80 print:hidden"
+            className="mx-auto flex min-h-[68px] max-w-[1360px] flex-wrap items-center gap-x-7 px-4 text-sm font-bold uppercase sm:px-6"
         >
-            <a href="/" className={panelLink}>
-                Home
+            <a
+                href="/"
+                aria-label="Home"
+                className="grid size-11 place-items-center rounded-sm border border-paper-accent bg-paper-tint text-paper-accent"
+            >
+                TD
             </a>
-            <a href={site.home.portfolio} className={panelLink}>
+            <a href={site.home.portfolio} className={navLink}>
                 Portfolio
             </a>
-        </nav>
-        <div className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-6 lg:block">
-            <div className="aspect-[4/5] w-28 overflow-hidden bg-[#D5E8DF] sm:w-36 lg:w-44">
-                {site.home.photo ? (
-                    <Image
-                        src={site.home.photo}
-                        alt={`Portrait of ${site.name}`}
-                        width={352}
-                        height={440}
-                        priority
-                        className="size-full object-cover"
-                    />
-                ) : (
-                    <div className="grid size-full place-items-center text-paper-accent">
-                        <UserRound
-                            aria-hidden="true"
-                            strokeWidth={1}
-                            className="size-1/2"
-                        />
-                    </div>
-                )}
+            <a
+                href="/research"
+                aria-current="page"
+                className={cn(navLink, "text-paper-accent")}
+            >
+                Research
+            </a>
+            <div className="ml-auto">
+                <ModeSwitch />
             </div>
-            <div>
-                <h1 className="text-[clamp(28px,7.4vw,40px)] font-semibold leading-[1.08] tracking-[-0.015em] lg:mt-6 lg:text-[34px]">
+        </nav>
+    </header>
+);
+
+type PartProps = { title: string; children: ReactNode };
+
+const Part = ({ title, children }: PartProps) => (
+    <section className="border-t border-paper-line p-5 sm:p-6">
+        <h2 className="mb-3 font-bold text-paper-accent">{title}</h2>
+        {children}
+    </section>
+);
+
+const Profile = () => (
+    <>
+        <div className="p-5 sm:p-6">
+            <div className="flex items-end gap-5">
+                <div className="aspect-[4/5] w-28 shrink-0 overflow-hidden rounded-sm border border-paper-line bg-paper-tint">
+                    {site.home.photo ? (
+                        <Image
+                            src={site.home.photo}
+                            alt={`Portrait of ${site.name}`}
+                            width={224}
+                            height={280}
+                            priority
+                            className="size-full object-cover"
+                        />
+                    ) : (
+                        <div className="grid size-full place-items-center text-paper-accent">
+                            <UserRound
+                                aria-hidden="true"
+                                strokeWidth={1}
+                                className="size-1/2"
+                            />
+                        </div>
+                    )}
+                </div>
+                <h1 className="min-w-0 text-[clamp(24px,6.6vw,30px)] font-bold leading-[1.15] tracking-[-0.04em]">
                     {site.name}
                 </h1>
-                <p className="mt-3 hidden text-pretty leading-snug text-white/85 sm:block">
-                    {position}
-                </p>
             </div>
-        </div>
-        <p className="mt-4 leading-snug text-white/85 sm:hidden">{position}</p>
-        <nav
-            aria-label="Sections"
-            className="mt-7 hidden border-t border-white/25 pt-4 font-interface lg:block print:!hidden"
-        >
-            <ul>
-                {sections.map((section) => (
-                    <li key={section.href}>
-                        <a href={section.href} className={panelLink}>
-                            {section.label}
+            <p className="mt-4 text-[15px] leading-[1.6] text-paper-soft">
+                {position}
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2 print:hidden">
+                {links.map((link) => (
+                    <li key={link.label}>
+                        <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={cn(
+                                "inline-flex min-h-11 items-center rounded-sm border px-4 text-sm font-bold uppercase transition-colors duration-150",
+                                link.look
+                            )}
+                        >
+                            {link.label}
                         </a>
                     </li>
                 ))}
             </ul>
-        </nav>
-        <ul className="mt-4 flex flex-wrap gap-x-6 font-interface font-semibold lg:mt-auto lg:pt-6">
-            {links.map((link) => (
-                <li key={link.label}>
-                    <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={cn(panelLink, "underline")}
-                    >
-                        {link.label}
-                    </a>
-                </li>
-            ))}
-        </ul>
-    </header>
-);
-
-const Focus = () => (
-    <section
-        id="focus"
-        aria-labelledby="focus-title"
-        className={cn("pb-14 pt-12 lg:pt-20", gutter)}
-    >
-        <div className="items-center gap-16 xl:grid xl:grid-cols-[minmax(0,1fr)_300px]">
-            <div>
-                <h2
-                    id="focus-title"
-                    className="font-interface text-lg font-semibold text-paper-accent"
-                >
-                    Current research
-                </h2>
-                <p className="mt-3 max-w-[16ch] text-[clamp(34px,4.6vw,60px)] font-semibold leading-[1.06] tracking-[-0.02em] sm:max-w-[20ch]">
-                    {focus.title}
-                </p>
-                <p className="mt-6 max-w-[58ch] text-pretty text-xl leading-[1.6]">
-                    {focus.text}
-                </p>
-            </div>
-            <div className="hidden xl:block">
-                <FocusPicture />
-            </div>
+            <a
+                href="#works"
+                className="mt-3 inline-flex min-h-11 items-center gap-2 text-[15px] font-bold text-paper-accent underline underline-offset-4 lg:hidden print:hidden"
+            >
+                See research works
+                <ArrowDown aria-hidden="true" className="size-4" />
+            </a>
         </div>
+        <Part title="Current research">
+            <p className="text-balance text-xl font-bold leading-[1.35] tracking-[-0.03em]">
+                {focus.title}
+            </p>
+            <p className="mt-3 text-pretty text-[15px] leading-[1.65] text-paper-soft">
+                {focus.text}
+            </p>
+        </Part>
         {topics.length > 0 && (
-            <>
-                <h3 className="mt-12 text-xl font-semibold">
-                    Other topics I have explored
-                </h3>
-                <dl className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-[repeat(auto-fit,minmax(210px,1fr))]">
+            <Part title="Also explored">
+                <dl className="grid gap-3 text-[15px] leading-[1.6]">
                     {topics.map((topic) => (
-                        <div
-                            key={topic.title}
-                            className="border-t-2 border-paper-accent pt-3"
-                        >
-                            <dt className="font-semibold leading-snug text-paper-accent">
-                                {topic.title}
-                            </dt>
-                            <dd className="mt-1 text-pretty text-[17px] leading-normal text-paper-soft">
+                        <div key={topic.title}>
+                            <dt className="font-bold">{topic.title}</dt>
+                            <dd className="text-pretty text-sm leading-[1.6] text-paper-soft">
                                 {topic.description}
                             </dd>
                         </div>
                     ))}
                 </dl>
-            </>
+            </Part>
         )}
-    </section>
-);
-
-const Education = () => (
-    <section
-        id="education"
-        aria-labelledby="education-title"
-        className={cn("py-14", gutter)}
-    >
-        <h2 id="education-title" className={headingStyle}>
-            Education
-        </h2>
-        <ol className="mt-8">
-            {education.map((item, index) => (
-                <li
-                    key={item.title}
-                    className="relative pb-9 pl-9 before:absolute before:bottom-0 before:left-[7px] before:top-2 before:w-0.5 before:bg-paper-accent/35 last:pb-0"
-                >
-                    <span
-                        aria-hidden="true"
-                        className={cn(
-                            "absolute left-0 top-1.5 size-4 rounded-full border-2 border-paper-accent",
-                            index === 0 ? "bg-paper-accent" : "bg-paper"
-                        )}
-                    />
-                    <p className="font-interface text-base text-paper-soft">
-                        {item.period}
-                    </p>
-                    <h3 className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[22px] font-semibold leading-snug">
-                        {item.title}
-                        {item.pending && <Pending />}
-                    </h3>
-                    <p className="text-paper-soft">{item.place}</p>
-                    {item.detail && <p className="mt-1">{item.detail}</p>}
-                </li>
-            ))}
-        </ol>
-    </section>
-);
-
-const Courses = () => (
-    <section
-        id="courses"
-        aria-labelledby="courses-title"
-        className={cn("bg-paper-accent py-14 text-white", gutter)}
-    >
-        <h2 id="courses-title" className={headingStyle}>
-            Key courses
-        </h2>
-        <ul className="mt-6">
-            {courses.map((course) => (
-                <li
-                    key={course.title}
-                    className="flex flex-wrap items-baseline justify-between gap-x-6 border-b border-white/30 py-3.5 last:border-b-0"
-                >
-                    <span className="text-xl">{course.title}</span>
-                    <span className="font-interface text-base text-white/85">
-                        {course.pending ? "To be added" : course.detail}
-                    </span>
-                </li>
-            ))}
-        </ul>
-    </section>
+        {education.length > 0 && (
+            <Part title="Education">
+                <ol>
+                    {education.map((item, index) => (
+                        <li
+                            key={item.title}
+                            className="relative pb-5 pl-6 before:absolute before:-bottom-1.5 before:left-[5px] before:top-1.5 before:w-0.5 before:bg-paper-line last:pb-0 last:before:hidden"
+                        >
+                            <span
+                                aria-hidden="true"
+                                className={cn(
+                                    "absolute left-0 top-1.5 size-3 border-2 border-paper-accent",
+                                    index === 0
+                                        ? "bg-paper-accent"
+                                        : "bg-paper-panel"
+                                )}
+                            />
+                            <h3 className="text-[15px] font-bold leading-[1.6]">
+                                {item.title}
+                            </h3>
+                            <p className="text-sm leading-[1.6] text-paper-soft">
+                                {item.place}
+                            </p>
+                            <p className="text-sm leading-[1.6] text-paper-soft">
+                                {item.pending ? <Pending /> : item.period}
+                            </p>
+                        </li>
+                    ))}
+                </ol>
+            </Part>
+        )}
+        {courses.length > 0 && (
+            <Part title="Key courses">
+                <ul className="grid gap-1.5 text-[15px] leading-[1.6]">
+                    {courses.map((course) => (
+                        <li
+                            key={course.title}
+                            className="flex flex-wrap items-baseline justify-between gap-x-4"
+                        >
+                            {course.title}
+                            {course.pending ? (
+                                <Pending />
+                            ) : (
+                                <span className="text-sm text-paper-soft">
+                                    {course.detail}
+                                </span>
+                            )}
+                        </li>
+                    ))}
+                </ul>
+            </Part>
+        )}
+    </>
 );
 
 export default function ResearchPage() {
     return (
-        <div className="lg:grid lg:grid-cols-[304px_minmax(0,1fr)] print:!block">
-            <Profile />
-            <main>
-                <Focus />
-                <div className="border-t border-paper-line xl:grid xl:grid-cols-[1.15fr_1fr]">
-                    <Education />
-                    <Courses />
+        <>
+            <TopBar />
+            <main className="mx-auto grid max-w-[1360px] gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:py-6 print:!block">
+                {/* Scrolls with the page until its end shows, then stays. */}
+                <div className="paper-panel lg:sticky lg:bottom-6 lg:self-end">
+                    <Profile />
                 </div>
                 <section
                     id="works"
                     aria-labelledby="works-title"
-                    className={cn("bg-paper-tint pb-20 pt-14", gutter)}
+                    className="min-w-0 scroll-mt-4"
                 >
-                    <h2 id="works-title" className={cn(headingStyle, "mb-6")}>
-                        Research works
-                    </h2>
                     <WorkBrowser works={works} owner={site.name} />
                 </section>
             </main>
-        </div>
+        </>
     );
 }

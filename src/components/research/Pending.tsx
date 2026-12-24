@@ -1,6 +1,6 @@
 /** Marks an entry whose details are still to be added. */
 const Pending = () => (
-    <span className="inline-block whitespace-nowrap border border-dashed border-paper-soft px-2 py-0.5 font-interface text-sm font-normal leading-normal text-paper-soft">
+    <span className="inline-block whitespace-nowrap rounded-sm border border-dashed border-paper-soft px-2 text-xs font-normal leading-6 text-paper-soft">
         To be added
     </span>
 );

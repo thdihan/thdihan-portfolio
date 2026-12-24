@@ -54,7 +54,7 @@
   "works": [
     {
       "title": "A Framework for Multi-Turn Mental Health Dialogue Expansion and LLM-Based Evaluation",
-      "kind": "Undergraduate thesis",
+      "kind": "Undergrad thesis",
       "year": "2025",
       "topics": ["NLP", "LLM"],
       "picture": "dialogue",
@@ -79,7 +79,15 @@
           "description": "DeepSeek-R1, Qwen 2.5 and Gemma 3 score 98 conversations on six qualities, including safety and empathy."
         }
       ],
-      "code": "https://github.com/thdihan/thesis-a-framework-for-multi-turn-mental-health-dialogue-expansion-and-llm-based-evaluation"
+      "links": [
+        {
+          "title": "Paper"
+        },
+        {
+          "title": "Code",
+          "link": "https://github.com/thdihan/thesis-a-framework-for-multi-turn-mental-health-dialogue-expansion-and-llm-based-evaluation"
+        }
+      ]
     },
     {
       "title": "Kotha-Britto: a Banglish language platform",
@@ -89,19 +97,38 @@
       "summary": "Turns Banglish, Bangla typed in Roman letters, into Bangla script, with a chatbot that uses retrieval to find context before it answers."
     },
     {
-      "title": "Security research",
-      "kind": "Research",
-      "topics": ["Security"],
-      "picture": "lock",
-      "summary": "A space for your first work on security.",
+      "title": "Your post-grad thesis",
+      "kind": "Post-grad thesis",
+      "topics": ["NLP"],
+      "picture": "page",
+      "summary": "A space for your next thesis: its question, method and findings.",
+      "links": [
+        {
+          "title": "Paper"
+        },
+        {
+          "title": "Code"
+        }
+      ],
       "pending": true
     },
     {
-      "title": "Next publication",
+      "title": "Your first security paper",
       "kind": "Paper",
-      "topics": ["NLP"],
-      "picture": "page",
-      "summary": "A space for your next paper on language and conversation.",
+      "topics": ["Security"],
+      "picture": "lock",
+      "summary": "A space for your first published work on security.",
+      "links": [
+        {
+          "title": "Paper"
+        },
+        {
+          "title": "Code"
+        },
+        {
+          "title": "Slides"
+        }
+      ],
       "pending": true
     }
   ],

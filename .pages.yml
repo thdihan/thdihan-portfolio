@@ -310,9 +310,15 @@ content:
             required: true
           - name: kind
             label: Type
-            type: string
+            type: select
             required: true
-            description: For example Thesis, Conference paper or Preprint.
+            description: Shown as a tag on the card, and as a tab above the cards.
+            options:
+              values:
+                - Undergrad thesis
+                - Post-grad thesis
+                - Paper
+                - Project
           - name: year
             label: Year
             type: string
@@ -364,12 +370,30 @@ content:
                 label: Description
                 type: text
                 required: true
-          - name: paper
-            label: Paper link
-            component: link
-          - name: code
-            label: Code link
-            component: link
+          - name: links
+            label: Links
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: title
+                label: Link to
+                type: select
+                required: true
+                options:
+                  values:
+                    - Paper
+                    - Code
+                    - Slides
+                    - Dataset
+                    - Video
+                    - Demo
+              - name: link
+                label: Link
+                component: link
+                description: The button is greyed out until you add this.
           - name: pending
             label: Details to be added
             type: boolean

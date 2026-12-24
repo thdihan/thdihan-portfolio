@@ -15,7 +15,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className={spaceMono.variable}>
+        <html lang="en" className={spaceMono.variable} suppressHydrationWarning>
             <body className="overflow-x-clip bg-ground font-sans text-ink">
                 {children}
                 <Sonner />

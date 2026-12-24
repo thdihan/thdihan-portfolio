@@ -137,22 +137,57 @@
 
 /* ---------- Research profile ---------- */
 
+@layer base {
+    :root {
+        --paper: 238 242 240;
+        --paper-panel: 255 255 255;
+        --paper-tint: 226 239 233;
+        --paper-line: 200 209 205;
+        --paper-ink: 16 22 28;
+        --paper-soft: 78 89 86;
+        --paper-accent: 15 107 80;
+    }
+
+    /* The same colours as the rest of the site. */
+    @media not print {
+        :root[data-mode="dark"] {
+            --paper: 11 12 20;
+            --paper-panel: 18 20 30;
+            --paper-tint: 23 44 42;
+            --paper-line: 42 46 59;
+            --paper-ink: 242 244 248;
+            --paper-soft: 169 175 189;
+            --paper-accent: 45 181 138;
+        }
+    }
+}
+
 @layer components {
     .paper {
-        @apply min-h-screen bg-paper text-lg leading-[1.6] text-paper-ink;
-        font-family: var(--font-stix), Georgia, serif;
+        @apply min-h-screen bg-paper text-paper-ink;
+        color-scheme: light;
+        background-image: radial-gradient(
+            rgb(var(--paper-line)) 1px,
+            transparent 1.5px
+        );
+        background-size: 28px 28px;
+    }
+
+    [data-mode="dark"] .paper {
+        color-scheme: dark;
     }
 
     body:has(.paper) {
         @apply bg-paper;
     }
 
-    .paper-link {
-        @apply text-paper-accent underline decoration-1 underline-offset-4 hover:decoration-2;
+    .paper-panel {
+        @apply rounded-sm border border-paper-line bg-paper-panel;
     }
 
-    .paper a:focus-visible {
-        outline-color: #0f6b50;
+    .paper :is(a, button, input, summary):focus-visible {
+        outline: 3px solid rgb(var(--paper-accent));
+        outline-offset: 3px;
     }
 }
 

@@ -22,8 +22,6 @@ const config: Config = {
             fontFamily: {
                 sans: ["var(--font-space-mono)", "monospace"],
                 mono: ["var(--font-space-mono)", "monospace"],
-                /* Buttons, labels and dates on the research profile. */
-                interface: ["var(--font-source-sans)", "sans-serif"],
             },
             colors: {
                 ground: "#0B0C14",
@@ -33,15 +31,16 @@ const config: Config = {
                 soft: "#A9AFBD",
                 signal: "#2DB58A",
                 alert: "#FF8A8A",
-                /* The light research profile. */
+                /* The research profile. Its light and dark values are in
+                   globals.css. */
                 paper: {
-                    DEFAULT: "#FFFFFF",
-                    tint: "#EDF5F1",
-                    line: "#CDD6D2",
-                    ink: "#16201C",
-                    soft: "#52605A",
-                    accent: "#0F6B50",
-                    deep: "#0A3F30",
+                    DEFAULT: "rgb(var(--paper) / <alpha-value>)",
+                    panel: "rgb(var(--paper-panel) / <alpha-value>)",
+                    tint: "rgb(var(--paper-tint) / <alpha-value>)",
+                    line: "rgb(var(--paper-line) / <alpha-value>)",
+                    ink: "rgb(var(--paper-ink) / <alpha-value>)",
+                    soft: "rgb(var(--paper-soft) / <alpha-value>)",
+                    accent: "rgb(var(--paper-accent) / <alpha-value>)",
                 },
                 border: "hsl(var(--border))",
                 input: "hsl(var(--input))",
