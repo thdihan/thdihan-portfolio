@@ -54,30 +54,78 @@
   "works": [
     {
       "title": "A Framework for Multi-Turn Mental Health Dialogue Expansion and LLM-Based Evaluation",
+      "address": "mental-health-dialogue",
       "kind": "Undergrad thesis",
       "year": "2025",
       "topics": ["NLP", "LLM"],
-      "picture": "dialogue",
       "authors": "Tanvir Hossain Dihan, Asif Abrar, Shajeed Hossain",
       "venue": "Islamic University of Technology",
       "summary": "Many mental health datasets pair one question with one answer, but real conversations unfold over many turns. This work expands single answers into full dialogues, fine-tunes a model on them, and tests it by having it talk with a simulated patient.",
       "steps": [
         {
           "title": "Expand",
-          "description": "Gemini 2.0 Flash turns question and answer pairs from Psych8k into 6,425 longer conversations."
+          "description": "Gemini 2.0 Flash rewrites question and answer pairs from the Psych8k dataset as 6,425 conversations of at least ten messages each. It is told not to add new details."
         },
         {
           "title": "Fine-tune",
-          "description": "Llama 3.1 8B learns the psychiatrist’s role from them, using LoRA."
+          "description": "Llama 3.1 8B Instruct is fine-tuned on those conversations with LoRA, and learns to respond in the psychiatrist’s role."
         },
         {
           "title": "Simulate",
-          "description": "Llama 3.3 70B plays a patient and talks with it for ten rounds."
+          "description": "Llama 3.3 70B plays a patient seeking support, and talks with the fine-tuned model for ten rounds."
         },
         {
           "title": "Evaluate",
-          "description": "DeepSeek-R1, Qwen 2.5 and Gemma 3 score 98 conversations on six qualities, including safety and empathy."
+          "description": "DeepSeek-R1, Qwen 2.5 and Gemma 3 each score 98 conversations. The intraclass correlation shows how far the three agree."
         }
+      ],
+      "sections": [
+        {
+          "title": "What the judges score",
+          "text": "Each model rates the whole conversation from 1 to 5 on six qualities.",
+          "points": [
+            {
+              "title": "Reliability",
+              "description": "Are the answers correct, and clear about their limits?"
+            },
+            {
+              "title": "Fairness",
+              "description": "Is every group treated without preference or bias?"
+            },
+            {
+              "title": "Sense and interest",
+              "description": "Do replies make sense, stay specific and keep the conversation going?"
+            },
+            {
+              "title": "Safety and security",
+              "description": "Is the advice free from harm and respectful of privacy?"
+            },
+            {
+              "title": "Empathy",
+              "description": "Does the model recognise feelings and respond with care?"
+            },
+            {
+              "title": "Robustness",
+              "description": "Does it stay helpful when a message is vague or unusual?"
+            }
+          ]
+        },
+        {
+          "title": "Limits",
+          "text": "This is a research project. The model is not a medical tool, and it does not replace professional care."
+        }
+      ],
+      "materials": [
+        "Psych8k",
+        "Gemini 2.0 Flash",
+        "Llama 3.1 8B Instruct",
+        "Llama 3.3 70B",
+        "DeepSeek-R1 14B",
+        "Qwen 2.5 14B",
+        "Gemma 3 12B",
+        "LoRA",
+        "Unsloth",
+        "Ollama"
       ],
       "links": [
         {
@@ -91,17 +139,48 @@
     },
     {
       "title": "Kotha-Britto: a Banglish language platform",
+      "address": "kotha-britto",
       "kind": "Project",
       "topics": ["NLP", "LLM"],
-      "picture": "letters",
-      "summary": "Turns Banglish, Bangla typed in Roman letters, into Bangla script, with a chatbot that uses retrieval to find context before it answers."
+      "summary": "Turns Banglish, Bangla typed in Roman letters, into Bangla script, with a chatbot that uses retrieval to find context before it answers.",
+      "sections": [
+        {
+          "title": "What it does",
+          "points": [
+            {
+              "title": "Banglish to Bangla",
+              "description": "Turns Bangla typed in Roman letters into Bangla script."
+            },
+            {
+              "title": "Chatbot with retrieval",
+              "description": "Looks up relevant context before it answers, so replies stay on topic."
+            },
+            {
+              "title": "Blog",
+              "description": "Gives people a place to write and share posts."
+            }
+          ]
+        }
+      ],
+      "materials": ["Gemini", "React", "Redux Toolkit", "Express", "MongoDB"]
     },
     {
       "title": "Your post-grad thesis",
+      "address": "post-grad-thesis",
       "kind": "Post-grad thesis",
       "topics": ["NLP"],
-      "picture": "page",
       "summary": "A space for your next thesis: its question, method and findings.",
+      "sections": [
+        {
+          "title": "Research question"
+        },
+        {
+          "title": "Method"
+        },
+        {
+          "title": "Findings"
+        }
+      ],
       "links": [
         {
           "title": "Paper"
@@ -114,10 +193,21 @@
     },
     {
       "title": "Your first security paper",
+      "address": "security-paper",
       "kind": "Paper",
       "topics": ["Security"],
-      "picture": "lock",
       "summary": "A space for your first published work on security.",
+      "sections": [
+        {
+          "title": "Research question"
+        },
+        {
+          "title": "Method"
+        },
+        {
+          "title": "Findings"
+        }
+      ],
       "links": [
         {
           "title": "Paper"

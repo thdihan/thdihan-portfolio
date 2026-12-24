@@ -38,7 +38,7 @@ Open the **Actions** tab on GitHub. A red run means the build stopped and the ol
 
 - `/` is the front page: photo, name and buttons.
 - `/portfolio` is the professional portfolio.
-- `/research` is the research profile.
+- `/research` is the research profile. Each research work has its own page below it.
 
 ## Work on the code
 

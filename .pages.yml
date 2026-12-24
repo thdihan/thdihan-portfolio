@@ -308,6 +308,13 @@ content:
             label: Title
             type: string
             required: true
+          - name: address
+            label: Page address
+            type: string
+            description: The end of the page's link, for example my-paper. Made from the title if empty.
+            pattern:
+              regex: "^[a-z0-9-]*$"
+              message: Use small letters, numbers and hyphens only.
           - name: kind
             label: Type
             type: select
@@ -327,19 +334,6 @@ content:
             type: string
             list: true
             description: Each topic becomes a filter button, for example NLP or Security.
-          - name: picture
-            label: Picture
-            type: select
-            options:
-              values:
-                - value: dialogue
-                  label: Conversation
-                - value: letters
-                  label: Letters
-                - value: lock
-                  label: Lock
-                - value: page
-                  label: Paper
           - name: authors
             label: Authors
             type: string
@@ -370,6 +364,42 @@ content:
                 label: Description
                 type: text
                 required: true
+          - name: sections
+            label: More sections
+            type: object
+            description: Shown on the details page, for example Findings.
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+              - name: points
+                label: Points
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{fields.title}"
+                fields:
+                  - name: title
+                    label: Name
+                    type: string
+                    required: true
+                  - name: description
+                    label: Description
+                    type: text
+                    required: true
+          - name: materials
+            label: Models, data and tools
+            type: string
+            list: true
           - name: links
             label: Links
             type: object

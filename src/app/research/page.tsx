@@ -2,8 +2,8 @@ import { ArrowDown, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import ModeSwitch from "@/components/research/ModeSwitch";
 import Pending from "@/components/research/Pending";
+import TopBar from "@/components/research/TopBar";
 import WorkBrowser from "@/components/research/WorkBrowser";
 import { cvLink, research, site } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -28,39 +28,6 @@ const links = [
         })
     ),
 ];
-
-const navLink =
-    "inline-flex min-h-11 items-center text-paper-soft transition-colors duration-150 hover:text-paper-ink";
-
-const TopBar = () => (
-    <header className="border-b border-paper-line bg-paper-panel print:hidden">
-        <nav
-            aria-label="Site"
-            className="mx-auto flex min-h-[68px] max-w-[1360px] flex-wrap items-center gap-x-7 px-4 text-sm font-bold uppercase sm:px-6"
-        >
-            <a
-                href="/"
-                aria-label="Home"
-                className="grid size-11 place-items-center rounded-sm border border-paper-accent bg-paper-tint text-paper-accent"
-            >
-                TD
-            </a>
-            <a href={site.home.portfolio} className={navLink}>
-                Portfolio
-            </a>
-            <a
-                href="/research"
-                aria-current="page"
-                className={cn(navLink, "text-paper-accent")}
-            >
-                Research
-            </a>
-            <div className="ml-auto">
-                <ModeSwitch />
-            </div>
-        </nav>
-    </header>
-);
 
 type PartProps = { title: string; children: ReactNode };
 

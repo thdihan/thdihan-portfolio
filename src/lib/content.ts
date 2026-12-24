@@ -141,6 +141,13 @@ const list = <T extends z.ZodType>(schema: T) =>
 /* Marks an entry whose details are still to be added. */
 const pending = z.preprocess(blankToMissing, z.boolean().default(false));
 
+/* "My Paper: Part 2" becomes "my-paper-part-2". */
+const toAddress = (title: string) =>
+    title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+
 export const workKinds = [
     "Undergrad thesis",
     "Post-grad thesis",
@@ -155,8 +162,6 @@ export const workLinks = [
     "Video",
     "Demo",
 ] as const;
-export const workPictures = ["dialogue", "letters", "lock", "page"] as const;
-
 const researchSchema = z.object({
     position: text,
     focus: z.object({ title: text, text }),
@@ -175,25 +180,45 @@ const researchSchema = z.object({
         z.object({ title: text, detail: optional(z.string()), pending })
     ),
     works: list(
-        z.object({
-            title: text,
-            kind: z.enum(workKinds),
-            year: optional(z.string()),
-            topics: list(text),
-            picture: z.preprocess(
-                blankToMissing,
-                z.enum(workPictures).default("page")
-            ),
-            authors: optional(z.string()),
-            supervisor: optional(z.string()),
-            venue: optional(z.string()),
-            summary: text,
-            steps: list(z.object({ title: text, description: text })),
-            links: list(
-                z.object({ title: z.enum(workLinks), link: optional(url) })
-            ),
-            pending,
-        })
+        z
+            .object({
+                title: text,
+                address: optional(
+                    z.string().regex(/^[a-z0-9-]+$/, {
+                        error: "can only have small letters, numbers and hyphens",
+                    })
+                ),
+                kind: z.enum(workKinds),
+                year: optional(z.string()),
+                topics: list(text),
+                authors: optional(z.string()),
+                supervisor: optional(z.string()),
+                venue: optional(z.string()),
+                summary: text,
+                steps: list(z.object({ title: text, description: text })),
+                sections: list(
+                    z.object({
+                        title: text,
+                        text: optional(z.string()),
+                        points: list(
+                            z.object({ title: text, description: text })
+                        ),
+                    })
+                ),
+                materials: list(text),
+                links: list(
+                    z.object({ title: z.enum(workLinks), link: optional(url) })
+                ),
+                pending,
+            })
+            .transform(({ address, ...work }) => ({
+                ...work,
+                slug: address ?? toAddress(work.title),
+            }))
+    ).refine(
+        (works) =>
+            new Set(works.map((work) => work.slug)).size === works.length,
+        { error: "has two entries with the same page address" }
     ),
     search: z.object({ title: text, description: text }),
 });

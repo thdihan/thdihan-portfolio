@@ -15,6 +15,7 @@ const searchText = (work: Work) =>
         work.venue,
         work.summary,
         ...work.topics,
+        ...work.materials,
         ...work.steps.flatMap((step) => [step.title, step.description]),
     ]
         .join(" ")
@@ -121,37 +122,13 @@ const WorkBrowser = ({ works, owner }: WorkBrowserProps) => {
                 </div>
             </div>
             {shown.length > 0 ? (
-                <div
-                    role="list"
-                    className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
-                >
-                    {/* Two columns of cards with their own heights. In a
-                        single column, the cards keep their order. */}
-                    {[0, 1].map((column) => (
-                        <div
-                            key={column}
-                            role="none"
-                            className="contents min-w-0 flex-col gap-5 sm:flex lg:contents xl:flex"
-                        >
-                            {shown.map(
-                                (work, index) =>
-                                    index % 2 === column && (
-                                        <div
-                                            key={work.title}
-                                            role="listitem"
-                                            className="flex min-w-0 grow flex-col"
-                                            style={{ order: index }}
-                                        >
-                                            <WorkCard
-                                                work={work}
-                                                owner={owner}
-                                            />
-                                        </div>
-                                    )
-                            )}
-                        </div>
+                <ul className="mt-5 grid gap-5">
+                    {shown.map((work) => (
+                        <li key={work.slug} className="min-w-0">
+                            <WorkCard work={work} owner={owner} />
+                        </li>
                     ))}
-                </div>
+                </ul>
             ) : (
                 <div className="paper-panel mt-5 px-6 py-14 text-center">
                     <p>No research matches these filters.</p>
