@@ -207,8 +207,7 @@ content:
           - name: photo
             label: Photo
             type: image
-            required: true
-            description: An upright photo, at least 640 x 800. It is cropped to 4 by 5.
+            description: An upright photo, at least 640 x 800. It is cropped to 4 by 5. Shows a placeholder while empty.
             options: { media: images, maxsize: 4MB }
           - name: portfolio
             label: Professional Portfolio address

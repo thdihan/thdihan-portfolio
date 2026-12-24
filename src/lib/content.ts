@@ -117,7 +117,7 @@ const expertiseSchema = z.object({
 const siteSchema = z.object({
     name: text,
     home: z.object({
-        photo: upload,
+        photo: optional(upload),
         description: text,
         portfolio: page,
         research: optional(page),

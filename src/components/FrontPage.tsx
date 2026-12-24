@@ -6,6 +6,7 @@ import {
     Linkedin,
     type LucideIcon,
     PenLine,
+    UserRound,
 } from "lucide-react";
 import Image from "next/image";
 import DotGrid from "@/components/Hero/DotGrid";
@@ -79,15 +80,24 @@ const FrontPage = () => (
         <DotGrid />
         <div className="relative mx-auto grid w-full max-w-[1000px] items-center gap-8 md:grid-cols-[minmax(0,320px)_1fr] md:gap-16">
             <div className="rise w-40 border border-line bg-panel p-2 md:w-full">
-                <Image
-                    src={site.home.photo}
-                    alt={`Portrait of ${site.name}`}
-                    width={320}
-                    height={400}
-                    priority
-                    sizes="(max-width: 768px) 160px, 320px"
-                    className="aspect-[4/5] w-full object-cover"
-                />
+                {site.home.photo ? (
+                    <Image
+                        src={site.home.photo}
+                        alt={`Portrait of ${site.name}`}
+                        width={320}
+                        height={400}
+                        priority
+                        sizes="(max-width: 768px) 160px, 320px"
+                        className="aspect-[4/5] w-full object-cover"
+                    />
+                ) : (
+                    <div
+                        aria-hidden="true"
+                        className="grid aspect-[4/5] place-items-center bg-ground text-line"
+                    >
+                        <UserRound className="size-1/2" strokeWidth={1} />
+                    </div>
+                )}
             </div>
             <div className="flex h-full flex-col justify-between gap-8">
                 <h1 className="text-balance text-[clamp(34px,5vw,60px)] font-bold leading-[1.1] tracking-[-0.03em]">
