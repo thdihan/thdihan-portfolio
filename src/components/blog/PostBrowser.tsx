@@ -100,9 +100,9 @@ const PostBrowser = ({ posts, title, intro }: PostBrowserProps) => {
                     <ul className="grid gap-5">
                         {shown.map((post, index) => (
                             <li key={post.slug} className="min-w-0">
-                                <article className="paper-panel group relative flex flex-col transition-colors duration-200 hover:border-paper-accent md:flex-row-reverse md:items-start">
+                                <article className="paper-panel group relative flex flex-col transition-colors duration-200 hover:border-paper-accent md:flex-row md:items-start">
                                     {post.thumbnail && (
-                                        <div className="overflow-hidden md:m-7 md:ml-0 md:w-[38%] md:shrink-0 md:rounded-sm">
+                                        <div className="overflow-hidden md:m-7 md:mr-0 md:w-[38%] md:shrink-0 md:rounded-sm">
                                             <Image
                                                 src={post.thumbnail}
                                                 alt={post.thumbnailAlt ?? ""}
